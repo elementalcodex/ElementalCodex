@@ -1,0 +1,43 @@
+// ==========================================
+// ElementalCodex — Design Variables
+// ==========================================
+
+// Color palette
+$color-navy: #0b132b;
+$color-slate: #1c2942;
+$color-gold: #d4b56d;
+$color-teal: #61bdb4;
+$color-ivory: #f5f0df;
+$color-silver: #a8b5c7;
+
+// Semantic colors
+$color-background: $color-navy;
+$color-surface: $color-slate;
+$color-text: $color-ivory;
+$color-text-muted: $color-silver;
+$color-primary: $color-gold;
+$color-secondary: $color-teal;
+
+// Typography
+$font-heading: 'Cinzel', Georgia, serif;
+$font-body: 'Lato', Arial, sans-serif;
+
+// Spacing
+$space-xs: 0.25rem;
+$space-sm: 0.5rem;
+$space-md: 1rem;
+$space-lg: 2rem;
+$space-xl: 4rem;
+
+// Responsive breakpoints
+$breakpoint-tablet: 768px;
+$breakpoint-desktop: 1024px;
+
+// Layout
+$container-max-width: 1200px;
+
+// Borders
+$border-radius: 0.5rem;
+
+// Transitions
+$transition-duration: 200ms;

@@ -1,3 +1,110 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+figure {
+  margin: 0;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
 body {
-  background-color: #ff0000;
+  font-family: "Lato", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Cinzel", Georgia, serif;
+  line-height: 1.2;
+  color: #d4b56d;
+}
+
+body {
+  background-color: #0b132b;
+  color: #f5f0df;
+  min-height: 100vh;
+}
+
+a {
+  color: #61bdb4;
+}
+
+:focus-visible {
+  outline: 3px solid #61bdb4;
+  outline-offset: 4px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.5rem 2rem;
+  border: 2px solid transparent;
+  border-radius: 0.5rem;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 200ms, color 200ms, border-color 200ms;
+}
+.button--primary {
+  background-color: #d4b56d;
+  color: #0b132b;
+}
+.button--primary:hover {
+  background-color: transparent;
+  color: #d4b56d;
+  border-color: #d4b56d;
+}
+.button--secondary {
+  background-color: #61bdb4;
+  color: #0b132b;
+}
+.button--secondary:hover {
+  background-color: transparent;
+  color: #61bdb4;
+  border-color: #61bdb4;
+}
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
 }

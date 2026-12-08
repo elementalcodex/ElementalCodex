@@ -1,0 +1,50 @@
+@use '../utils/variables' as v;
+@use '../utils/mixins' as m;
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: v.$space-sm v.$space-lg;
+
+    border: 2px solid transparent;
+    border-radius: v.$border-radius;
+
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition:
+        background-color v.$transition-duration,
+        color v.$transition-duration,
+        border-color v.$transition-duration;
+
+    &--primary {
+        background-color: v.$color-primary;
+        color: v.$color-background;
+
+        &:hover {
+            background-color: transparent;
+            color: v.$color-primary;
+            border-color: v.$color-primary;
+        }
+    }
+
+    &--secondary {
+        background-color: v.$color-secondary;
+        color: v.$color-background;
+
+        &:hover {
+            background-color: transparent;
+            color: v.$color-secondary;
+            border-color: v.$color-secondary;
+        }
+    }
+
+    @include m.reduced-motion {
+        transition: none;
+    }
+}

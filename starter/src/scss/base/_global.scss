@@ -1,0 +1,27 @@
+@use '../utils/variables' as v;
+
+// Page defaults
+body {
+    background-color: v.$color-background;
+    color: v.$color-text;
+    min-height: 100vh;
+}
+
+// Default links
+a {
+    color: v.$color-secondary;
+}
+
+// Keyboard accessibility
+:focus-visible {
+    outline: 3px solid v.$color-secondary;
+    outline-offset: 4px;
+}
+
+// Reusable layout container
+.container {
+    width: 100%;
+    max-width: v.$container-max-width;
+    margin-inline: auto;
+    padding-inline: v.$space-md;
+}

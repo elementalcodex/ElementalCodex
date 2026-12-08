@@ -1,0 +1,37 @@
+// Consistent box model
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+// Remove default margins
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+figure {
+    margin: 0;
+}
+
+// Responsive media
+img,
+picture,
+video,
+canvas,
+svg {
+    display: block;
+    max-width: 100%;
+}
+
+// Inherit typography for form controls
+input,
+button,
+textarea,
+select {
+    font: inherit;
+}

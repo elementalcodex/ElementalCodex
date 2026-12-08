@@ -1,0 +1,22 @@
+@use 'variables' as v;
+
+// Tablet and larger
+@mixin tablet {
+    @media (min-width: v.$breakpoint-tablet) {
+        @content;
+    }
+}
+
+// Desktop and larger
+@mixin desktop {
+    @media (min-width: v.$breakpoint-desktop) {
+        @content;
+    }
+}
+
+// Respect reduced-motion preferences
+@mixin reduced-motion {
+    @media (prefers-reduced-motion: reduce) {
+        @content;
+    }
+}

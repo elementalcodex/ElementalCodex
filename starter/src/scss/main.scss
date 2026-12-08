@@ -1,5 +1,4 @@
-$test-color: #ff0000;
-
-body {
-    background-color: $test-color;
-}
+@use 'base/reset';
+@use 'base/typography';
+@use 'base/global';
+@use 'blocks/button';
