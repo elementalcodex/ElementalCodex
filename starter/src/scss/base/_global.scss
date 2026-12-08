@@ -25,3 +25,11 @@ a {
     margin-inline: auto;
     padding-inline: v.$space-md;
 }
+
+main {
+    padding-top: v.$header-height;
+}
+
+html {
+    scroll-padding-top: v.$header-height;
+}

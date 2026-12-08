@@ -1,0 +1,111 @@
+@use '../utils/variables' as v;
+@use '../utils/mixins' as m;
+
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+
+    background-color: v.$color-surface;
+    border-bottom: 1px solid v.$color-primary;
+
+    &--scrolled {
+        .header__nav {
+            min-height: v.$header-height-compact;
+        }
+    }
+
+    &__nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: v.$header-height;
+
+        transition: min-height v.$transition-duration;
+
+        @include m.reduced-motion {
+            transition: none;
+        }
+        gap: v.$space-md;
+    }
+
+    &__logo {
+        font-family: v.$font-heading;
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: v.$color-primary;
+        text-decoration: none;
+    }
+
+    &__menu {
+        display: none;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        
+    &--open {
+        display: flex;
+        flex-direction: column;
+        gap: v.$space-md;
+
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+
+        padding: v.$space-lg;
+        background-color: v.$color-surface;
+        border-bottom: 1px solid v.$color-primary;
+    }
+
+
+       @include m.tablet {
+            display: flex;
+            align-items: center;
+            gap: v.$space-lg;
+        }
+    }
+
+    &__link {
+        display: block;
+        padding: v.$space-sm 0;
+        color: v.$color-text;
+        font-weight: 700;
+        text-decoration: none;
+
+        &:hover,
+        &:focus-visible {
+            color: v.$color-primary;
+            text-decoration: underline;
+        }
+    }
+
+    &__toggle {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+
+        width: 44px;
+        height: 44px;
+        padding: 0;
+
+        background: transparent;
+        border: none;
+        cursor: pointer;
+
+        span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background-color: v.$color-primary;
+        }
+
+        @include m.tablet {
+            display: none;
+        }
+    }
+}

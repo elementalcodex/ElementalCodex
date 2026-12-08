@@ -2,25 +2,68 @@
 <html lang="en">
 
 <head>
-  <title>Portfolio</title>
-  <link rel="stylesheet" href="../dist/main.css">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ElementalCodex - An educational showcase exploring science, technology, and creativity.">
+
+  <title>ElementalCodex | Educational Technology Portfolio</title>
+
+  <link rel="stylesheet" href="../dist/main.css">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Lato:ital,wght@0,400;0,700;1,400&display=swap"
     rel="stylesheet">
+
+    <script src="js/main.js" defer></script>
 </head>
 
 <body id="body">
-  <header class="header">
-  </header>
+<header class="header">
+  <nav class="header__nav container" aria-label="Main navigation">
+
+    <a href="#body" class="header__logo">
+      ElementalCodex
+    </a>
+
+    <button
+      class="header__toggle"
+      type="button"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      aria-controls="main-menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <ul class="header__menu" id="main-menu">
+      <li class="header__menu-item">
+        <a href="#skills" class="header__link">Skills</a>
+      </li>
+      <li class="header__menu-item">
+        <a href="#latest-projects" class="header__link">Projects</a>
+      </li>
+      <li class="header__menu-item">
+        <a href="#resume" class="header__link">Resume</a>
+      </li>
+      <li class="header__menu-item">
+        <a href="#contact" class="header__link">Contact</a>
+      </li>
+    </ul>
+
+  </nav>
+</header>
+
   <main id="main">
     <section id="bio" class="bio">
     </section>
+
     <section id="latest-projects" class="latest-projects">
     </section>
   </main>
+
   <footer class="footer">
   </footer>
 </body>
