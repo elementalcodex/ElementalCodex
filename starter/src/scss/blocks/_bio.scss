@@ -1,0 +1,76 @@
+@use '../utils/variables' as v;
+@use '../utils/mixins' as m;
+
+.bio {
+    padding: v.$space-xl 0;
+
+    background: radial-gradient(
+        ellipse at 25% 50%,
+        v.$color-surface,
+        v.$color-background 70%
+    );
+
+    &__container {
+        display: grid;
+        grid-template-columns: 1fr;
+        align-items: center;
+        gap: v.$space-lg;
+
+        @include m.tablet {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        @include m.desktop {
+            gap: v.$space-xl;
+        }
+    }
+
+    &__portrait {
+        width: 100%;
+        max-width: 500px;
+        margin-inline: auto;
+    }
+
+    &__image {
+        width: 100%;
+        height: auto;
+        border-radius: v.$border-radius;
+        border: 1px solid v.$color-primary;
+        box-shadow: 0 0 30px rgba(97, 189, 180, 0.15);
+    }
+
+    &__content {
+        display: flex;
+        flex-direction: column;
+        gap: v.$space-md;
+    }
+
+    &__eyebrow {
+        color: v.$color-secondary;
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+    }
+
+    &__title {
+        font-size: clamp(2rem, 4vw, 3.5rem);
+    }
+
+    &__description {
+        font-size: 1.1rem;
+        line-height: 1.7;
+    }
+
+    &__actions {
+        display: flex;
+        flex-direction: column;
+        gap: v.$space-md;
+        margin-top: v.$space-md;
+
+        @include m.desktop {
+            flex-direction: row;
+            flex-wrap: wrap;
+        }
+    }
+}
