@@ -1,0 +1,32 @@
+@use '../utils/variables' as v;
+@use '../utils/mixins' as m;
+
+.latest-projects {
+    padding: v.$space-xl 0;
+
+    &__title {
+        font-size: clamp(1.8rem, 3vw, 2.5rem);
+        text-align: center;
+        margin-bottom: v.$space-md;
+    }
+
+    &__description {
+        color: v.$color-text-muted;
+        text-align: center;
+        margin-bottom: v.$space-lg;
+    }
+
+    &__grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: v.$space-lg;
+
+        @include m.tablet {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        @include m.desktop {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+}

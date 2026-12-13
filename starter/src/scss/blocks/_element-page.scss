@@ -1,0 +1,128 @@
+@use '../utils/variables' as v;
+@use '../utils/mixins' as m;
+
+.element-page {
+    padding: v.$space-xl 0;
+
+    &__container {
+        max-width: 1000px;
+        display: flex;
+        flex-direction: column;
+        gap: v.$space-xl;
+    }
+
+    &__intro {
+        text-align: center;
+    }
+
+    &__title {
+        font-size: clamp(3rem, 6vw, 5rem);
+        margin-bottom: v.$space-sm;
+    }
+
+    &__subtitle {
+        color: v.$color-text-muted;
+        font-size: 1.1rem;
+        letter-spacing: 0.05em;
+    }
+
+    &__experience {
+        display: flex;
+        flex-direction: column;
+        gap: v.$space-md;
+    }
+
+    &__canvas {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    aspect-ratio: 680 / 380;
+
+    background-color: v.$color-background;
+    border: 1px solid rgba(v.$color-primary, 0.4);
+    border-radius: v.$border-radius;
+    overflow: hidden;
+
+    canvas {
+    display: block;
+    width: 100% !important;
+    height: auto !important;
+    touch-action: none;
+}
+}
+
+    &__controls {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: v.$space-md;
+    }
+
+    &__instructions {
+        text-align: center;
+        color: v.$color-text-muted;
+    }
+&__manual {
+    padding: v.$space-md;
+    background-color: v.$color-surface;
+    border: 1px solid rgba(v.$color-primary, 0.3);
+    border-radius: v.$border-radius;
+
+    summary {
+        color: var(--element-color, #{v.$color-primary});
+        font-weight: 700;
+        cursor: pointer;
+        padding: v.$space-sm 0;
+    }
+}
+
+    &__sliders {
+        display: flex;
+        flex-direction: column;
+        gap: v.$space-sm;
+        padding-top: v.$space-md;
+
+        input[type='range'] {
+            width: 100%;
+            min-height: 44px;
+            accent-color: var(--element-color, #{v.$color-primary});
+        }
+    }
+
+
+    &__science {
+        display: flex;
+        flex-direction: column;
+        gap: v.$space-md;
+    }
+
+    &__heading {
+        font-size: clamp(1.5rem, 3vw, 2rem);
+    }
+
+    &__concepts {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: v.$space-md;
+        margin-top: v.$space-md;
+
+        @include m.tablet {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    &__navigation {
+        display: flex;
+        justify-content: center;
+    }
+
+    &--fire {
+        --element-color: #{v.$color-fire};
+
+        .element-page__title {
+            color: v.$color-fire;
+        }
+    }
+}           

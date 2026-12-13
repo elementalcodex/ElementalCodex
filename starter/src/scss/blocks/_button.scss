@@ -22,6 +22,18 @@
         color v.$transition-duration,
         border-color v.$transition-duration;
 
+    &--element {
+        color: var(--element-color, #{v.$color-primary});
+        background-color: transparent;
+        border-color: var(--element-color, #{v.$color-primary});
+
+        &:hover {
+            color: v.$color-background;
+            background-color: var(--element-color, #{v.$color-primary});
+        }
+    }
+
+
     &--primary {
         background-color: v.$color-primary;
         color: v.$color-background;

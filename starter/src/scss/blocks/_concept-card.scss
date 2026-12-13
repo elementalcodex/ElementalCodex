@@ -1,0 +1,20 @@
+@use '../utils/variables' as v;
+
+.concept-card {
+    display: flex;
+    flex-direction: column;
+    gap: v.$space-sm;
+
+    padding: v.$space-lg;
+    background-color: v.$color-surface;
+    border: 1px solid rgba(v.$color-primary, 0.3);
+    border-radius: v.$border-radius;
+
+    h3 {
+        font-size: 1.2rem;
+    }
+
+    p {
+        color: v.$color-text-muted;
+    }
+}

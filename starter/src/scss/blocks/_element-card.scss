@@ -1,0 +1,112 @@
+@use '../utils/variables' as v;
+@use '../utils/mixins' as m;
+
+.element-card {
+    display: flex;
+    flex-direction: column;
+
+    text-decoration: none;
+    color: v.$color-text;
+
+    background-color: v.$color-surface;
+    border: 1px solid rgba(v.$color-primary, 0.3);
+    border-radius: v.$border-radius;
+    overflow: hidden;
+
+    transition:
+        transform v.$transition-duration,
+        border-color v.$transition-duration,
+        box-shadow v.$transition-duration;
+
+    &:hover,
+    &:focus-visible {
+        transform: translateY(-4px);
+        border-color: v.$color-primary;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+
+        .element-card__link {
+            text-decoration: underline;
+        }
+    }
+
+    &__media {
+        display: grid;
+        place-items: center;
+        aspect-ratio: 680 / 380;
+        background-color: v.$color-background;
+        font-family: v.$font-heading;
+        font-size: 2rem;
+        overflow: hidden;
+
+        img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+
+    &__content {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        gap: v.$space-sm;
+        padding: v.$space-lg;
+    }
+
+    &__title {
+        font-size: 1.8rem;
+    }
+
+    &__subtitle {
+        font-weight: 700;
+        color: v.$color-text;
+    }
+
+    &__description {
+        color: v.$color-text-muted;
+        margin-bottom: v.$space-md;
+    }
+
+    &__link {
+        align-self: flex-start;
+        margin-top: auto;
+        padding: v.$space-sm 0;
+        color: v.$color-secondary;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+   &--fire {
+    .element-card__media,
+    .element-card__title,
+    .element-card__link {
+        color: v.$color-fire;
+    }
+}
+
+&--water {
+    .element-card__media,
+    .element-card__title,
+    .element-card__link {
+        color: v.$color-water;
+    }
+}
+
+&--life {
+    .element-card__media,
+    .element-card__title,
+    .element-card__link {
+        color: v.$color-life;
+    }
+}
+
+    @include m.reduced-motion {
+        transition: none;
+
+        &:hover,
+        &:focus-visible {
+            transform: none;
+        }
+    }
+}

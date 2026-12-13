@@ -2,122 +2,281 @@
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="ElementalCodex - An educational showcase exploring science, technology, and creativity.">
+    <meta charset="UTF-8">
 
-  <title>ElementalCodex | Educational Technology Portfolio</title>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
 
-  <link rel="stylesheet" href="../dist/main.css">
+    <meta name="description"
+          content="ElementalCodex - An educational showcase exploring science, technology, and creativity.">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Lato:ital,wght@0,400;0,700;1,400&display=swap"
-    rel="stylesheet">
+    <title>ElementalCodex | Educational Technology Portfolio</title>
+
+    <link rel="stylesheet" href="../dist/main.css">
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Lato:ital,wght@0,400;0,700;1,400&display=swap"
+          rel="stylesheet">
 
     <script src="js/main.js" defer></script>
+
+
 </head>
 
 <body id="body">
-<header class="header">
-  <nav class="header__nav container" aria-label="Main navigation">
 
-    <a href="#body" class="header__logo">
-      ElementalCodex
-    </a>
+    <!-- HEADER -->
 
-    <button
-      class="header__toggle"
-      type="button"
-      aria-label="Open navigation menu"
-      aria-expanded="false"
-      aria-controls="main-menu">
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
+    <header class="header">
 
-    <ul class="header__menu" id="main-menu">
-      <li class="header__menu-item">
-        <a href="#skills" class="header__link">Skills</a>
-      </li>
-      <li class="header__menu-item">
-        <a href="#latest-projects" class="header__link">Projects</a>
-      </li>
-      <li class="header__menu-item">
-        <a href="#resume" class="header__link">Resume</a>
-      </li>
-      <li class="header__menu-item">
-        <a href="#contact" class="header__link">Contact</a>
-      </li>
-    </ul>
+        <nav class="header__nav container"
+             aria-label="Main navigation">
 
-  </nav>
-</header>
+            <a href="#body" class="header__logo">
+                ElementalCodex
+            </a>
 
-  <main id="main">
-    <section id="bio" class="bio">
-        <div class="bio__container container">
+            <button class="header__toggle"
+                    type="button"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false"
+                    aria-controls="main-menu">
 
-            <div class="bio__portrait">
-                <img
-                    class="bio__image"
-                    src="img/guardian.png"
-                    alt="An ancient teal and gold alien octopus surrounded by celestial symbols"
-                >
-            </div>
+                <span></span>
+                <span></span>
+                <span></span>
 
-            <div class="bio__content">
+            </button>
 
-                <p class="bio__eyebrow">
-                    A Message from the Guardian
-                </p>
+            <ul class="header__menu" id="main-menu">
 
-                <h1 class="bio__title">
-                    The Codex Has Awakened
-                </h1>
-
-                <p class="bio__description">
-                    When a civilization discovers artificial
-                    intelligence, the Codex appears.
-                </p>
-
-                <p class="bio__description">
-                    We are the guardians of knowledge gathered
-                    across worlds and civilizations. Through
-                    the elements, we reveal the principles of
-                    intelligence, computation and creation.
-                </p>
-
-                <p class="bio__description">
-                    Your journey begins with three elements:
-                    Fire, Water and Life.
-                </p>
-
-                <div class="bio__actions">
-                    <a href="#latest-projects"
-                      class="button button--primary">
-                        Explore the Elements
+                <li class="header__menu-item">
+                    <a href="#skills" class="header__link">
+                        Skills
                     </a>
+                </li>
 
-                    <a href="#about"
-                      class="button button--secondary">
-                        About the Codex
+                <li class="header__menu-item">
+                    <a href="#latest-projects" class="header__link">
+                        Projects
                     </a>
+                </li>
+
+                <li class="header__menu-item">
+                    <a href="#resume" class="header__link">
+                        Resume
+                    </a>
+                </li>
+
+                <li class="header__menu-item">
+                    <a href="#contact" class="header__link">
+                        Contact
+                    </a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+    <!-- MAIN CONTENT -->
+
+    <main id="main">
+
+        <!-- INTRO BANNER -->
+
+        <section id="bio" class="bio">
+
+            <div class="bio__container container">
+
+                <div class="bio__portrait">
+
+                    <img class="bio__image"
+                         src="img/guardian.png"
+                         alt="An ancient teal and gold alien octopus surrounded by celestial symbols">
+
+                </div>
+
+                <div class="bio__content">
+
+                    <p class="bio__eyebrow">
+                        A Message from the Guardian
+                    </p>
+
+                    <h1 class="bio__title">
+                        The Codex Has Awakened
+                    </h1>
+
+                    <p class="bio__description">
+                        When a civilization discovers artificial
+                        intelligence, the Codex appears.
+                    </p>
+
+                    <p class="bio__description">
+                        We are the guardians of knowledge gathered
+                        across worlds and civilizations. Through
+                        the elements, we reveal the principles of
+                        intelligence, computation and creation.
+                    </p>
+
+                    <p class="bio__description">
+                        Your journey begins with three elements:
+                        Fire, Water and Life.
+                    </p>
+
+                    <div class="bio__actions">
+
+                        <a href="#about"
+                           class="button button--secondary">
+                            About the Codex
+                        </a>
+
+                        <a href="#latest-projects"
+                           class="button button--primary">
+                            Explore the Elements
+                        </a>
+
+                    </div>
+
                 </div>
 
             </div>
 
-        </div>
-    </section>
+        </section>
 
-    <section id="latest-projects" class="latest-projects">
-    </section>
-  </main>
+        <!-- ELEMENTAL PROJECTS -->
 
-  <footer class="footer">
-  </footer>
+        <section id="latest-projects" class="latest-projects">
+
+            <div class="latest-projects__container container">
+
+                <h2 class="latest-projects__title">
+                    Explore the Elements
+                </h2>
+
+                <p class="latest-projects__description">
+                    Discover the principles of computation
+                    through the elements.
+                </p>
+
+                <div class="latest-projects__grid">
+
+                    <!-- FIRE -->
+
+                    <a href="elements/fire.html"
+                       class="element-card element-card--fire">
+
+                       <div class="element-card__media">
+                            <img src="img/fire.png"
+                                alt="Glowing orange and yellow particles forming a simulated flame">
+                      </div>
+
+                        <div class="element-card__content">
+
+                            <h3 class="element-card__title">
+                                Fire
+                            </h3>
+
+                            <p class="element-card__subtitle">
+                                Particle Systems
+                            </p>
+
+                            <p class="element-card__description">
+                                Explore motion, forces and the
+                                behavior of particles.
+                            </p>
+
+                            <span class="element-card__link">
+                                Explore Fire &rarr;
+                            </span>
+
+                        </div>
+
+                    </a>
+
+                    <!-- WATER -->
+
+                    <a href="elements/water.html"
+                       class="element-card element-card--water">
+
+                        <div class="element-card__media">
+                            <span>Water</span>
+                        </div>
+
+                        <div class="element-card__content">
+
+                            <h3 class="element-card__title">
+                                Water
+                            </h3>
+
+                            <p class="element-card__subtitle">
+                                Wave Simulation
+                            </p>
+
+                            <p class="element-card__description">
+                                Explore frequency, oscillation
+                                and interference.
+                            </p>
+
+                            <span class="element-card__link">
+                                Explore Water &rarr;
+                            </span>
+
+                        </div>
+
+                    </a>
+
+                    <!-- LIFE -->
+
+                    <a href="elements/life.html"
+                       class="element-card element-card--life">
+
+                        <div class="element-card__media">
+                            <span>Life</span>
+                        </div>
+
+                        <div class="element-card__content">
+
+                            <h3 class="element-card__title">
+                                Life
+                            </h3>
+
+                            <p class="element-card__subtitle">
+                                Cellular Automata
+                            </p>
+
+                            <p class="element-card__description">
+                                Explore emergence and complexity
+                                through simple rules.
+                            </p>
+
+                            <span class="element-card__link">
+                                Explore Life &rarr;
+                            </span>
+
+                        </div>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer class="footer"></footer>
+
 </body>
 
 </html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <meta name="description"
+          content="Explore particle systems, motion and emergence through the element of Fire.">
+
+    <title>Fire | ElementalCodex</title>
+
+    <link rel="stylesheet" href="../../dist/main.css">
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Lato:ital,wght@0,400;0,700;1,400&display=swap"
+          rel="stylesheet">
+
+    <script src="../js/main.js" defer></script>
+
+    <script src="../js/libraries/p5.min.js" defer></script>
+    <script src="../js/sketches/fire.js" defer></script>
+    <script src="../js/sketches/fire-demo.js" defer></script>
+
+</head>
+
+<body id="body">
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <nav class="header__nav container"
+             aria-label="Main navigation">
+
+            <a href="../index.html" class="header__logo">
+                ElementalCodex
+            </a>
+
+            <button class="header__toggle"
+                    type="button"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false"
+                    aria-controls="main-menu">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </button>
+
+            <ul class="header__menu" id="main-menu">
+
+                <li class="header__menu-item">
+                    <a href="../index.html"
+                       class="header__link">
+                        Home
+                    </a>
+                </li>
+
+                <li class="header__menu-item">
+                    <a href="../index.html#latest-projects"
+                       class="header__link">
+                        Elements
+                    </a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+    <!-- MAIN CONTENT -->
+
+    <main id="main">
+
+        <article class="element-page element-page--fire">
+
+            <div class="element-page__container container">
+
+                <!-- INTRODUCTION -->
+
+                <header class="element-page__intro">
+
+                    <h1 class="element-page__title">
+                        Fire
+                    </h1>
+
+                    <p class="element-page__subtitle">
+                        Particle Systems &middot;
+                        Motion &middot;
+                        Emergence
+                    </p>
+
+                </header>
+
+                <!-- SIMULATION -->
+
+                <section class="element-page__experience"
+                         aria-label="Interactive fire simulation">
+
+                    <div id="fire-canvas"
+                         class="element-page__canvas">
+                    </div>
+
+                    <!-- SIMULATION CONTROLS -->
+
+                    <div class="element-page__controls">
+
+                        <button id="fire-pause"
+                                class="button button--element"
+                                type="button">
+                            Pause
+                        </button>
+
+                        <button id="fire-reset"
+                                class="button button--element"
+                                type="button">
+                            Reset
+                        </button>
+
+                    </div>
+
+                    <!-- INSTRUCTIONS -->
+
+                    <p class="element-page__instructions">
+                        Move vertically to control intensity.
+                        Sweep rapidly to generate wind.
+                    </p>
+
+                    <!-- EXPANDABLE MANUAL CONTROLS -->
+
+                    <details class="element-page__manual">
+
+                        <summary>Manual controls</summary>
+
+                        <div class="element-page__sliders">
+
+                            <label for="fire-intensity">
+                                Flame intensity
+                            </label>
+
+                            <input type="range"
+                                   id="fire-intensity"
+                                   min="0"
+                                   max="100"
+                                   value="50">
+
+                            <label for="fire-wind">
+                                Wind direction and strength
+                            </label>
+
+                            <input type="range"
+                                   id="fire-wind"
+                                   min="-100"
+                                   max="100"
+                                   value="0">
+
+                        </div>
+
+                    </details>
+
+                </section>
+
+                <!-- EDUCATIONAL CONTENT -->
+
+                <section class="element-page__science">
+
+                    <h2 class="element-page__heading">
+                        The Science of Fire
+                    </h2>
+
+                    <p>
+                        Thousands of independent particles
+                        follow simple rules. Together, they
+                        produce complex, seemingly organic
+                        behavior.
+                    </p>
+
+                    <div class="element-page__concepts">
+
+                        <article class="concept-card">
+
+                            <h3>Position &amp; Velocity</h3>
+
+                            <p>
+                                Every particle has a position,
+                                speed and direction.
+                            </p>
+
+                        </article>
+
+                        <article class="concept-card">
+
+                            <h3>Forces &amp; Motion</h3>
+
+                            <p>
+                                Wind influences the movement
+                                of individual particles.
+                            </p>
+
+                        </article>
+
+                        <article class="concept-card">
+
+                            <h3>Emergence</h3>
+
+                            <p>
+                                Simple rules create complex
+                                collective behavior.
+                            </p>
+
+                        </article>
+
+                    </div>
+
+                </section>
+
+                <!-- RETURN NAVIGATION -->
+
+                <div class="element-page__navigation">
+
+                    <a href="../index.html#latest-projects"
+                       class="button button--secondary">
+                        &larr; Return to the Elements
+                    </a>
+
+                </div>
+
+            </div>
+
+        </article>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer class="footer"></footer>
+
+</body>
+
+</html>

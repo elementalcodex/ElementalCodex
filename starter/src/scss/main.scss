@@ -1,6 +1,11 @@
 @use 'base/reset';
 @use 'base/typography';
 @use 'base/global';
+
 @use 'blocks/button';
 @use 'blocks/header';
 @use 'blocks/bio';
+@use 'blocks/latest-projects';
+@use 'blocks/element-card';
+@use 'blocks/element-page';
+@use 'blocks/concept-card';
