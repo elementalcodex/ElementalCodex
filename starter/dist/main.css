@@ -503,6 +503,12 @@ html {
 .element-page--fire .element-page__title {
   color: #e39b46;
 }
+.element-page--water {
+  --element-color: #61bdb4;
+}
+.element-page--water .element-page__title {
+  color: #61bdb4;
+}
 
 .concept-card {
   display: flex;

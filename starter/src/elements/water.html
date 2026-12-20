@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Explore wave propagation, interference and damping through the element of Water.">
+
+    <title>Water | ElementalCodex</title>
+
+    <link rel="stylesheet" href="../../dist/main.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+    <script src="../js/main.js" defer></script>
+    <script src="../js/libraries/p5.min.js" defer></script>
+    <script src="../js/sketches/water.js" defer></script>
+    <script src="../js/sketches/water-demo.js" defer></script>
+</head>
+
+<body id="body">
+
+    <header class="header">
+        <nav class="header__nav container" aria-label="Main navigation">
+
+            <a href="../index.html" class="header__logo">
+                ElementalCodex
+            </a>
+
+            <button class="header__toggle"
+                    type="button"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false"
+                    aria-controls="main-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="header__menu" id="main-menu">
+                <li class="header__menu-item">
+                    <a href="../index.html" class="header__link">Home</a>
+                </li>
+                <li class="header__menu-item">
+                    <a href="../index.html#latest-projects" class="header__link">Elements</a>
+                </li>
+            </ul>
+
+        </nav>
+    </header>
+
+    <main id="main">
+
+        <article class="element-page element-page--water">
+
+            <div class="element-page__container container">
+
+                <header class="element-page__intro">
+                    <h1 class="element-page__title">Water</h1>
+
+                    <p class="element-page__subtitle">
+                        Waves &middot; Interference &middot; Propagation
+                    </p>
+                </header>
+
+                <section class="element-page__experience"
+                         aria-label="Interactive water simulation">
+
+                    <div id="water-canvas"
+                         class="element-page__canvas">
+                    </div>
+
+                    <div class="element-page__controls">
+                        <button id="water-ripple"
+                                class="button button--element"
+                                type="button">
+                                Create Ripple
+                        </button>   
+                        <button id="water-pause"
+                                class="button button--element"
+                                type="button">
+                            Pause
+                        </button>
+
+                        <button id="water-reset"
+                                class="button button--element"
+                                type="button">
+                            Reset
+                        </button>
+                        <button id="water-capture"
+                            class="button button--element"
+                            type="button">
+                            Capture Artwork
+                        </button>
+                    </div>
+
+                    <p class="element-page__instructions">
+                        Click or drag across the surface to generate waves.
+                        Observe how the ripples interact.
+                    </p>
+
+                    <details class="element-page__manual">
+
+                        <summary>Manual controls</summary>
+
+                        <div class="element-page__sliders">
+
+                            <label for="water-amplitude">
+                                Amplitude
+                            </label>
+                            <input type="range"
+                                id="water-amplitude"
+                                min="20"
+                                max="300"
+                                value="180">
+
+                            <label for="water-radius">
+                                Ripple size
+                            </label>
+                            <input type="range"
+                                id="water-radius"
+                                min="2"
+                                max="20"
+                                value="5">
+
+                            <label for="water-speed">
+                                Propagation speed
+                            </label>
+                            <input type="range"
+                                id="water-speed"
+                                min="1"
+                                max="3"
+                                step="0.1"
+                                value="1">
+
+                            <label for="water-damping">
+                                Damping
+                            </label>
+                            <input type="range"
+                                id="water-damping"
+                                min="0.950"
+                                max="0.999"
+                                step="0.001"
+                                value="0.985">
+
+                            <label for="water-palette">
+                                Color palette
+                            </label>
+                            <select id="water-palette">
+                                <option value="bioluminescence">
+                                    Bioluminescence
+                                </option>
+                                <option value="ocean">
+                                    Deep Ocean
+                                </option>
+                                <option value="gold">
+                                    Liquid Gold
+                                </option>
+                                <option value="iridescence">
+                                    Iridescence
+                                </option>
+                            </select>
+
+                        </div>
+
+                    </details>
+
+                </section>
+
+                <section class="element-page__science">
+
+                    <h2 class="element-page__heading">
+                        The Science of Water
+                    </h2>
+
+                    <p>
+                        Disturbances travel across the surface as waves.
+                        When waves meet, they combine to create complex
+                        patterns of motion.
+                    </p>
+
+                    <div class="element-page__concepts">
+
+                        <article class="concept-card">
+                            <h3>Wave Propagation</h3>
+                            <p>
+                                A local disturbance transfers energy
+                                through neighboring points.
+                            </p>
+                        </article>
+
+                        <article class="concept-card">
+                            <h3>Interference</h3>
+                            <p>
+                                Overlapping waves can reinforce or
+                                cancel one another.
+                            </p>
+                        </article>
+
+                        <article class="concept-card">
+                            <h3>Damping</h3>
+                            <p>
+                                Waves gradually lose energy,
+                                allowing the surface to return to rest.
+                            </p>
+                        </article>
+
+                    </div>
+
+                </section>
+
+                <div class="element-page__navigation">
+                    <a href="../index.html#latest-projects"
+                       class="button button--secondary">
+                        &larr; Return to the Elements
+                    </a>
+                </div>
+
+            </div>
+
+        </article>
+
+    </main>
+
+    <footer class="footer"></footer>
+
+</body>
+</html>

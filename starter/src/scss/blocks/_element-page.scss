@@ -125,4 +125,12 @@
             color: v.$color-fire;
         }
     }
+
+    &--water {
+    --element-color: #{v.$color-water};
+
+    .element-page__title {
+        color: v.$color-water;
+    }
+}
 }           
