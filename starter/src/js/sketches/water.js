@@ -1,17 +1,21 @@
 
 function createWaterSketch(options = {}) {
     return (p) => {
-        const canvasWidth = options.width ?? 680;
-        const canvasHeight = options.height ?? 380;
-        const resolution = 2;
+        const width = options.width ?? 680;
+        const height = options.height ?? 380;
 
-        const cols = Math.floor(canvasWidth / resolution);
-        const rows = Math.floor(canvasHeight / resolution);
+        const resolution = 2;
+        const cols = Math.floor(width / resolution);
+        const rows = Math.floor(height / resolution);
         const size = cols * rows;
 
         let previous = new Float32Array(size);
         let current = new Float32Array(size);
         let next = new Float32Array(size);
+
+        let surface;
+        let imageData;
+        let stepAccumulator = 0;
 
         const defaults = {
             amplitude: 180,
@@ -22,10 +26,7 @@ function createWaterSketch(options = {}) {
         };
 
         let settings = { ...defaults };
-        let stepAccumulator = 0;
-
-        let surface;
-        let imageData;
+        let initialRipples = [[0.5, 0.5]];
 
         const palettes = {
             bioluminescence: {
@@ -33,19 +34,16 @@ function createWaterSketch(options = {}) {
                 crest: [221, 255, 245],
                 trough: [141, 94, 255]
             },
-
             ocean: {
                 base: [5, 15, 37],
                 crest: [199, 244, 255],
                 trough: [25, 88, 173]
             },
-
             gold: {
                 base: [24, 19, 27],
                 crest: [255, 244, 194],
                 trough: [190, 60, 25]
             },
-
             iridescence: {
                 base: [11, 19, 43],
                 crest: [234, 255, 112],
@@ -53,30 +51,48 @@ function createWaterSketch(options = {}) {
             }
         };
 
+        function notifySceneChange() {
+            if (typeof options.onSceneChange === 'function') {
+                options.onSceneChange();
+            }
+        }
+
+        function clearField() {
+            previous.fill(0);
+            current.fill(0);
+            next.fill(0);
+            stepAccumulator = 0;
+        }
+
         function disturb(x, y) {
-            const cx = Math.floor(x / resolution);
-            const cy = Math.floor(y / resolution);
+            const centerX = Math.floor(x / resolution);
+            const centerY = Math.floor(y / resolution);
             const radius = settings.radius;
 
             for (let dy = -radius; dy <= radius; dy++) {
                 for (let dx = -radius; dx <= radius; dx++) {
-                    const distance = Math.hypot(dx, dy);
+                    const distance = Math.sqrt(
+                        dx * dx + dy * dy
+                    );
 
-                    const gx = cx + dx;
-                    const gy = cy + dy;
+                    if (distance > radius) continue;
+
+                    const gx = centerX + dx;
+                    const gy = centerY + dy;
 
                     if (
-                        distance < radius &&
-                        gx > 0 && gx < cols - 1 &&
-                        gy > 0 && gy < rows - 1
-                    ) {
-                        const strength = Math.cos(
-                            distance / radius * Math.PI / 2
-                        );
+                        gx <= 0 ||
+                        gx >= cols - 1 ||
+                        gy <= 0 ||
+                        gy >= rows - 1
+                    ) continue;
 
-                        current[gy * cols + gx] +=
-                            settings.amplitude * strength;
-                    }
+                    const strength = Math.cos(
+                        distance / radius * Math.PI / 2
+                    );
+
+                    current[gx + gy * cols] +=
+                        settings.amplitude * strength;
                 }
             }
         }
@@ -84,23 +100,24 @@ function createWaterSketch(options = {}) {
         function updateWaves() {
             for (let y = 1; y < rows - 1; y++) {
                 for (let x = 1; x < cols - 1; x++) {
-                    const i = y * cols + x;
+                    const index = x + y * cols;
 
-                    next[i] = (
+                    next[index] = (
                         (
-                            current[i - 1] +
-                            current[i + 1] +
-                            current[i - cols] +
-                            current[i + cols]
-                        ) / 2 - previous[i]
+                            current[index - 1] +
+                            current[index + 1] +
+                            current[index - cols] +
+                            current[index + cols]
+                        ) / 2 -
+                        previous[index]
                     ) * settings.damping;
                 }
             }
 
-            const temp = previous;
+            const temporary = previous;
             previous = current;
             current = next;
-            next = temp;
+            next = temporary;
         }
 
         function renderWater() {
@@ -108,34 +125,35 @@ function createWaterSketch(options = {}) {
             const pixels = imageData.data;
 
             for (let i = 0; i < size; i++) {
-                const height = current[i];
+                const heightValue = current[i];
 
-                const strength = p.constrain(
-                    Math.abs(height) / 35, 0, 1
+                const strength = Math.min(
+                    Math.abs(heightValue) / 35,
+                    1
                 );
 
-                const target = height >= 0
+                const target = heightValue >= 0
                     ? palette.crest
                     : palette.trough;
 
-                const pixel = i * 4;
+                const index = i * 4;
 
-                pixels[pixel] =
+                pixels[index] =
                     palette.base[0] +
                     (target[0] - palette.base[0]) *
-                    strength ** 2;
+                    strength * strength;
 
-                pixels[pixel + 1] =
+                pixels[index + 1] =
                     palette.base[1] +
                     (target[1] - palette.base[1]) *
                     strength;
 
-                pixels[pixel + 2] =
+                pixels[index + 2] =
                     palette.base[2] +
                     (target[2] - palette.base[2]) *
                     strength;
 
-                pixels[pixel + 3] = 255;
+                pixels[index + 3] = 255;
             }
 
             surface.drawingContext.putImageData(
@@ -145,24 +163,68 @@ function createWaterSketch(options = {}) {
             p.image(surface, 0, 0, p.width, p.height);
         }
 
-        function handlePointer(event) {
+        // Recreate the initial scene using current settings.
+
+        function restartScene() {
+            clearField();
+
+            for (const [x, y] of initialRipples) {
+                disturb(x * width, y * height);
+            }
+
+            renderWater();
+        }
+
+        function getPointer(event) {
             const rect =
                 event.currentTarget.getBoundingClientRect();
 
-            const x =
-                (event.clientX - rect.left) *
-                p.width / rect.width;
+            return {
+                x: (event.clientX - rect.left) *
+                    width / rect.width,
+                y: (event.clientY - rect.top) *
+                    height / rect.height
+            };
+        }
 
-            const y =
-                (event.clientY - rect.top) *
-                p.height / rect.height;
+        function createPointerRipple(event) {
+            const point = getPointer(event);
 
-            disturb(x, y);
+            disturb(point.x, point.y);
+            notifySceneChange();
 
             if (!p.isLooping()) {
                 renderWater();
             }
         }
+
+        // Restore both preset settings and initial conditions.
+
+        p.loadPreset = (preset) => {
+            settings = {
+                ...defaults,
+                ...preset.settings
+            };
+
+            initialRipples = preset.ripples.map(
+                ([x, y]) => [x, y]
+            );
+
+            restartScene();
+        };
+
+        // Restart without changing parameters.
+
+        p.restartSimulation = () => {
+            restartScene();
+        };
+
+        // Remove waves without changing the configuration.
+
+        p.clearSimulation = () => {
+            clearField();
+            renderWater();
+        };
 
         p.setAmplitude = (value) => {
             settings.amplitude = value;
@@ -180,40 +242,34 @@ function createWaterSketch(options = {}) {
             settings.damping = value;
         };
 
-        p.setPalette = (value) => {
-            if (palettes[value]) {
-                settings.palette = value;
+        p.setPalette = (name) => {
+            if (palettes[name]) {
+                settings.palette = name;
                 renderWater();
             }
         };
 
         p.createRipple = () => {
-            const x = p.random(p.width * 0.15, p.width * 0.85);
-            const y = p.random(p.height * 0.15, p.height * 0.85);
+            disturb(
+                p.random(width * 0.15, width * 0.85),
+                p.random(height * 0.15, height * 0.85)
+            );
 
-            disturb(x, y);
+            notifySceneChange();
 
             if (!p.isLooping()) {
                 renderWater();
             }
         };
 
-        p.resetSimulation = () => {
-            previous.fill(0);
-            current.fill(0);
-            next.fill(0);
-
+        p.restoreDefaults = () => {
             settings = { ...defaults };
             stepAccumulator = 0;
-
             renderWater();
         };
 
         p.setup = () => {
-            const canvas = p.createCanvas(
-                canvasWidth,
-                canvasHeight
-            );
+            const canvas = p.createCanvas(width, height);
 
             p.pixelDensity(1);
             p.frameRate(60);
@@ -226,26 +282,54 @@ function createWaterSketch(options = {}) {
                     cols, rows
                 );
 
+            let activePointer = null;
+
             canvas.elt.addEventListener(
                 'pointerdown',
                 event => {
-                    canvas.elt.setPointerCapture(event.pointerId);
-                    handlePointer(event);
+                    if (
+                        event.button !== 0 ||
+                        activePointer !== null
+                    ) return;
+
+                    activePointer = event.pointerId;
+
+                    canvas.elt.setPointerCapture(
+                        event.pointerId
+                    );
+
+                    createPointerRipple(event);
                 }
             );
 
             canvas.elt.addEventListener(
                 'pointermove',
                 event => {
-                    if (event.buttons === 1) {
-                        handlePointer(event);
+                    if (event.pointerId === activePointer) {
+                        createPointerRipple(event);
                     }
                 }
             );
 
-            disturb(p.width / 2, p.height / 2);
+            function endPointer(event) {
+                if (event.pointerId === activePointer) {
+                    activePointer = null;
+                }
+            }
 
-            renderWater();
+            canvas.elt.addEventListener(
+                'pointerup', endPointer
+            );
+
+            canvas.elt.addEventListener(
+                'pointercancel', endPointer
+            );
+
+            canvas.elt.addEventListener(
+                'lostpointercapture', endPointer
+            );
+
+            restartScene();
 
             if (
                 window.matchMedia(
@@ -261,7 +345,7 @@ function createWaterSketch(options = {}) {
 
             while (stepAccumulator >= 1) {
                 updateWaves();
-                stepAccumulator -= 1;
+                stepAccumulator--;
             }
 
             renderWater();

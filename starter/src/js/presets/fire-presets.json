@@ -1,0 +1,132 @@
+
+[
+    {
+        "id": "default",
+        "name": "Default",
+        "description": "The original ElementalCodex flame.",
+        "seed": 12,
+        "settings": {
+            "intensity": 50,
+            "wind": 0,
+            "turbulence": 30,
+            "size": 50,
+            "lifespan": 50,
+            "buoyancy": 60,
+            "persistence": 40,
+            "palette": "inferno"
+        },
+        "sources": [
+            [0.50, 0.88]
+        ]
+    },
+    {
+        "id": "inferno",
+        "name": "Inferno",
+        "description": "Powerful flames rising from three sources.",
+        "seed": 101,
+        "settings": {
+            "intensity": 90,
+            "wind": 0,
+            "turbulence": 35,
+            "size": 75,
+            "lifespan": 65,
+            "buoyancy": 80,
+            "persistence": 30,
+            "palette": "inferno"
+        },
+        "sources": [
+            [0.30, 0.90],
+            [0.50, 0.90],
+            [0.70, 0.90]
+        ]
+    },
+    {
+        "id": "alchemical-furnace",
+        "name": "Alchemical Furnace",
+        "description": "Golden and teal energy streams inspired by Dodeca.",
+        "seed": 202,
+        "settings": {
+            "intensity": 75,
+            "wind": 0,
+            "turbulence": 20,
+            "size": 65,
+            "lifespan": 70,
+            "buoyancy": 65,
+            "persistence": 55,
+            "palette": "alchemical"
+        },
+        "sources": [
+            [0.25, 0.85],
+            [0.50, 0.92],
+            [0.75, 0.85]
+        ]
+    },
+    {
+        "id": "plasma-storm",
+        "name": "Plasma Storm",
+        "description": "Turbulent streams of extraterrestrial energy.",
+        "seed": 303,
+        "settings": {
+            "intensity": 85,
+            "wind": 30,
+            "turbulence": 95,
+            "size": 30,
+            "lifespan": 80,
+            "buoyancy": 40,
+            "persistence": 85,
+            "palette": "plasma"
+        },
+        "sources": [
+            [0.15, 0.80],
+            [0.30, 0.60],
+            [0.45, 0.90],
+            [0.60, 0.70],
+            [0.75, 0.90]
+        ]
+    },
+    {
+        "id": "ghost-garden",
+        "name": "Ghost Garden",
+        "description": "Delicate luminous trails emerging from a quiet landscape.",
+        "seed": 404,
+        "settings": {
+            "intensity": 25,
+            "wind": -15,
+            "turbulence": 45,
+            "size": 15,
+            "lifespan": 95,
+            "buoyancy": 30,
+            "persistence": 95,
+            "palette": "ghost"
+        },
+        "sources": [
+            [0.20, 0.85],
+            [0.35, 0.65],
+            [0.50, 0.90],
+            [0.65, 0.65],
+            [0.80, 0.85]
+        ]
+    },
+    {
+        "id": "solar-winds",
+        "name": "Solar Winds",
+        "description": "Long blue particle streams swept by powerful winds.",
+        "seed": 505,
+        "settings": {
+            "intensity": 65,
+            "wind": 80,
+            "turbulence": 15,
+            "size": 35,
+            "lifespan": 95,
+            "buoyancy": 40,
+            "persistence": 80,
+            "palette": "ion"
+        },
+        "sources": [
+            [0.12, 0.35],
+            [0.12, 0.55],
+            [0.12, 0.75],
+            [0.12, 0.95]
+        ]
+    }
+]

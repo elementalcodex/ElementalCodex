@@ -1,0 +1,26 @@
+
+.footer {
+    padding: 2rem 0;
+    background-color: #0b132b;
+    border-top: 1px solid rgba(212, 181, 109, 0.3);
+
+    &__container {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+    }
+
+    p {
+        color: #a8b5c7;
+        font-size: 0.9rem;
+    }
+
+    a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        color: #61bdb4;
+    }
+}

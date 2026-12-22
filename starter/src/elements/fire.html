@@ -1,39 +1,27 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1">
-
-    <meta name="description"
-          content="Explore particle systems, motion and emergence through the element of Fire.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Explore particle systems, forces and motion through the element of Fire.">
 
     <title>Fire | ElementalCodex</title>
 
     <link rel="stylesheet" href="../../dist/main.css">
 
-    <link rel="preconnect"
-          href="https://fonts.googleapis.com">
-
-    <link rel="preconnect"
-          href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Lato:ital,wght@0,400;0,700;1,400&display=swap"
-          rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 
     <script src="../js/main.js" defer></script>
-
     <script src="../js/libraries/p5.min.js" defer></script>
     <script src="../js/sketches/fire.js" defer></script>
     <script src="../js/sketches/fire-demo.js" defer></script>
-
 </head>
 
 <body id="body">
-
-    <!-- HEADER -->
 
     <header class="header">
 
@@ -49,11 +37,9 @@
                     aria-label="Open navigation menu"
                     aria-expanded="false"
                     aria-controls="main-menu">
-
                 <span></span>
                 <span></span>
                 <span></span>
-
             </button>
 
             <ul class="header__menu" id="main-menu">
@@ -78,75 +64,113 @@
 
     </header>
 
-    <!-- MAIN CONTENT -->
-
     <main id="main">
 
         <article class="element-page element-page--fire">
 
             <div class="element-page__container container">
 
-                <!-- INTRODUCTION -->
-
                 <header class="element-page__intro">
 
-                    <h1 class="element-page__title">
-                        Fire
-                    </h1>
+                    <h1 class="element-page__title">Fire</h1>
 
                     <p class="element-page__subtitle">
-                        Particle Systems &middot;
-                        Motion &middot;
-                        Emergence
+                        Particle Systems &middot; Forces &middot; Motion
                     </p>
 
                 </header>
 
-                <!-- SIMULATION -->
-
                 <section class="element-page__experience"
                          aria-label="Interactive fire simulation">
 
-                    <div id="fire-canvas"
-                         class="element-page__canvas">
+                    <div class="element-page__stage">
+
+                        <div id="fire-canvas"
+                             class="element-page__canvas">
+                        </div>
+
+                        <div class="element-page__controls">
+
+                            <button id="fire-pause"
+                                    class="button button--element"
+                                    type="button">
+                                Pause
+                            </button>
+
+                            <button id="fire-restart"
+                                    class="button button--element"
+                                    type="button">
+                                Restart
+                            </button>
+
+                            <button id="fire-clear"
+                                    class="button button--element"
+                                    type="button">
+                                Clear
+                            </button>
+
+                            <button id="fire-capture"
+                                    class="button button--element"
+                                    type="button">
+                                Capture Artwork
+                            </button>
+
+                        </div>
+
+                        <p class="element-page__instructions">
+                            Click anywhere to create a flame.
+                            Sweep the pointer across the canvas
+                            to generate wind.
+                            Change the parameters and restart to explore
+                            different behaviors of the same flame sources.
+                        </p>
+
                     </div>
 
-                    <!-- SIMULATION CONTROLS -->
-
-                    <div class="element-page__controls">
-
-                        <button id="fire-pause"
-                                class="button button--element"
-                                type="button">
-                            Pause
-                        </button>
-
-                        <button id="fire-reset"
-                                class="button button--element"
-                                type="button">
-                            Reset
-                        </button>
-
-                    </div>
-
-                    <!-- INSTRUCTIONS -->
-
-                    <p class="element-page__instructions">
-                        Move vertically to control intensity.
-                        Sweep rapidly to generate wind.
-                    </p>
-
-                    <!-- EXPANDABLE MANUAL CONTROLS -->
-
-                    <details class="element-page__manual">
+                    <details class="element-page__manual" open>
 
                         <summary>Manual controls</summary>
 
                         <div class="element-page__sliders">
 
-                            <label for="fire-intensity">
-                                Flame intensity
+                            <label for="fire-preset">
+                                Preset
                             </label>
+
+                            <select id="fire-preset" disabled>
+
+                                <option value="default">
+                                    Default
+                                </option>
+
+                            </select>
+
+                            <p id="fire-preset-description"
+                               aria-live="polite">
+                                Loading presets...
+                            </p>
+
+                            <button id="fire-load-preset"
+                                    class="button button--element"
+                                    type="button"
+                                    disabled>
+                                Reload Preset
+                            </button>
+
+                            <!-- Intensity -->
+
+                            <div class="element-page__parameter">
+
+                                <label for="fire-intensity">
+                                    Intensity
+                                </label>
+
+                                <output id="fire-intensity-value"
+                                        for="fire-intensity">
+                                    50%
+                                </output>
+
+                            </div>
 
                             <input type="range"
                                    id="fire-intensity"
@@ -154,9 +178,20 @@
                                    max="100"
                                    value="50">
 
-                            <label for="fire-wind">
-                                Wind direction and strength
-                            </label>
+                            <!-- Wind -->
+
+                            <div class="element-page__parameter">
+
+                                <label for="fire-wind">
+                                    Wind
+                                </label>
+
+                                <output id="fire-wind-value"
+                                        for="fire-wind">
+                                    0
+                                </output>
+
+                            </div>
 
                             <input type="range"
                                    id="fire-wind"
@@ -164,13 +199,152 @@
                                    max="100"
                                    value="0">
 
+                            <!-- Turbulence -->
+
+                            <div class="element-page__parameter">
+
+                                <label for="fire-turbulence">
+                                    Turbulence
+                                </label>
+
+                                <output id="fire-turbulence-value"
+                                        for="fire-turbulence">
+                                    30%
+                                </output>
+
+                            </div>
+
+                            <input type="range"
+                                   id="fire-turbulence"
+                                   min="0"
+                                   max="100"
+                                   value="30">
+
+                            <!-- Particle size -->
+
+                            <div class="element-page__parameter">
+
+                                <label for="fire-size">
+                                    Particle size
+                                </label>
+
+                                <output id="fire-size-value"
+                                        for="fire-size">
+                                    50%
+                                </output>
+
+                            </div>
+
+                            <input type="range"
+                                   id="fire-size"
+                                   min="0"
+                                   max="100"
+                                   value="50">
+
+                            <!-- Lifespan -->
+
+                            <div class="element-page__parameter">
+
+                                <label for="fire-lifespan">
+                                    Lifespan
+                                </label>
+
+                                <output id="fire-lifespan-value"
+                                        for="fire-lifespan">
+                                    50%
+                                </output>
+
+                            </div>
+
+                            <input type="range"
+                                   id="fire-lifespan"
+                                   min="0"
+                                   max="100"
+                                   value="50">
+
+                            <!-- Buoyancy -->
+
+                            <div class="element-page__parameter">
+
+                                <label for="fire-buoyancy">
+                                    Buoyancy
+                                </label>
+
+                                <output id="fire-buoyancy-value"
+                                        for="fire-buoyancy">
+                                    60%
+                                </output>
+
+                            </div>
+
+                            <input type="range"
+                                   id="fire-buoyancy"
+                                   min="0"
+                                   max="100"
+                                   value="60">
+
+                            <!-- Persistence -->
+
+                            <div class="element-page__parameter">
+
+                                <label for="fire-persistence">
+                                    Persistence
+                                </label>
+
+                                <output id="fire-persistence-value"
+                                        for="fire-persistence">
+                                    40%
+                                </output>
+
+                            </div>
+
+                            <input type="range"
+                                   id="fire-persistence"
+                                   min="0"
+                                   max="100"
+                                   value="40">
+
+                            <!-- Palette -->
+
+                            <label for="fire-palette">
+                                Color palette
+                            </label>
+
+                            <select id="fire-palette">
+
+                                <option value="inferno">
+                                    Inferno
+                                </option>
+
+                                <option value="plasma">
+                                    Plasma
+                                </option>
+
+                                <option value="ion">
+                                    Ion Flame
+                                </option>
+
+                                <option value="alchemical">
+                                    Alchemical
+                                </option>
+
+                                <option value="ghost">
+                                    Ghost Fire
+                                </option>
+
+                            </select>
+
+                            <button id="fire-create"
+                                    class="button button--element"
+                                    type="button">
+                                Create Fire
+                            </button>
+
                         </div>
 
                     </details>
 
                 </section>
-
-                <!-- EDUCATIONAL CONTENT -->
 
                 <section class="element-page__science">
 
@@ -179,10 +353,13 @@
                     </h2>
 
                     <p>
-                        Thousands of independent particles
-                        follow simple rules. Together, they
-                        produce complex, seemingly organic
-                        behavior.
+                        Fire can be simulated using thousands of
+                        individual particles. Each particle has its
+                        own position, velocity and lifespan.
+                        Together, their interactions produce the
+                        appearance of a living flame.
+                        Change the forces governing these particles
+                        to discover new patterns of motion.
                     </p>
 
                     <div class="element-page__concepts">
@@ -192,8 +369,8 @@
                             <h3>Position &amp; Velocity</h3>
 
                             <p>
-                                Every particle has a position,
-                                speed and direction.
+                                Each particle occupies a position
+                                and moves according to its velocity.
                             </p>
 
                         </article>
@@ -203,8 +380,8 @@
                             <h3>Forces &amp; Motion</h3>
 
                             <p>
-                                Wind influences the movement
-                                of individual particles.
+                                Wind, buoyancy and turbulence
+                                influence the movement of particles.
                             </p>
 
                         </article>
@@ -214,8 +391,9 @@
                             <h3>Emergence</h3>
 
                             <p>
-                                Simple rules create complex
-                                collective behavior.
+                                Thousands of simple particles
+                                collectively create the appearance
+                                of a complex flame.
                             </p>
 
                         </article>
@@ -223,8 +401,6 @@
                     </div>
 
                 </section>
-
-                <!-- RETURN NAVIGATION -->
 
                 <div class="element-page__navigation">
 
@@ -240,8 +416,6 @@
         </article>
 
     </main>
-
-    <!-- FOOTER -->
 
     <footer class="footer"></footer>
 

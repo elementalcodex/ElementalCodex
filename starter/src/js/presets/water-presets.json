@@ -1,0 +1,109 @@
+
+[
+    {
+        "id": "default",
+        "name": "Default",
+        "description": "The original ElementalCodex water simulation.",
+        "settings": {
+            "amplitude": 180,
+            "radius": 5,
+            "speed": 1,
+            "damping": 0.985,
+            "palette": "bioluminescence"
+        },
+        "ripples": [[0.5, 0.5]]
+    },
+    {
+        "id": "twelve-gates",
+        "name": "The Twelve Gates",
+        "description": "Twelve synchronized disturbances converge toward a common center.",
+        "settings": {
+            "amplitude": 120,
+            "radius": 12,
+            "speed": 1.2,
+            "damping": 0.996,
+            "palette": "bioluminescence"
+        },
+        "ripples": [
+            [0.5000, 0.1421],
+            [0.6000, 0.1901],
+            [0.6732, 0.3211],
+            [0.7000, 0.5000],
+            [0.6732, 0.6789],
+            [0.6000, 0.8099],
+            [0.5000, 0.8579],
+            [0.4000, 0.8099],
+            [0.3268, 0.6789],
+            [0.3000, 0.5000],
+            [0.3268, 0.3211],
+            [0.4000, 0.1901]
+        ]
+    },
+    {
+        "id": "resonance",
+        "name": "Resonance",
+        "description": "Symmetrical, persistent interference patterns.",
+        "settings": {
+            "amplitude": 220,
+            "radius": 5,
+            "speed": 1.5,
+            "damping": 0.997,
+            "palette": "bioluminescence"
+        },
+        "ripples": [[0.3, 0.5], [0.7, 0.5]]
+    },
+    {
+        "id": "liquid-gold",
+        "name": "Liquid Gold",
+        "description": "Rich metallic wave formations.",
+        "settings": {
+            "amplitude": 260,
+            "radius": 14,
+            "speed": 1.2,
+            "damping": 0.990,
+            "palette": "gold"
+        },
+        "ripples": [
+            [0.3, 0.3],
+            [0.7, 0.7],
+            [0.5, 0.5]
+        ]
+    },
+    {
+        "id": "quantum-ocean",
+        "name": "Quantum Ocean",
+        "description": "Complex, rapidly evolving interference.",
+        "settings": {
+            "amplitude": 280,
+            "radius": 3,
+            "speed": 2.5,
+            "damping": 0.998,
+            "palette": "iridescence"
+        },
+        "ripples": [
+            [0.2, 0.2],
+            [0.8, 0.2],
+            [0.5, 0.5],
+            [0.2, 0.8],
+            [0.8, 0.8]
+        ]
+    },
+    {
+        "id": "communicating-worlds",
+        "name": "Communicating Worlds",
+        "description": "Two wave systems interacting across the surface.",
+        "settings": {
+            "amplitude": 180,
+            "radius": 8,
+            "speed": 1,
+            "damping": 0.995,
+            "palette": "iridescence"
+        },
+        "ripples": [
+            [0.25, 0.4],
+            [0.25, 0.6],
+            [0.75, 0.4],
+            [0.75, 0.6]
+        ]
+    }
+]

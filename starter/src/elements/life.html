@@ -1,0 +1,424 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Explore cellular automata, emergence and artificial life.">
+
+    <title>Life | ElementalCodex</title>
+
+    <link rel="stylesheet" href="../../dist/main.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+    <script src="../js/main.js" defer></script>
+    <script src="../js/libraries/p5.min.js" defer></script>
+    <script src="../js/sketches/life.js" defer></script>
+    <script src="../js/sketches/life-demo.js" defer></script>
+</head>
+
+<body id="body">
+
+    <header class="header">
+
+        <nav class="header__nav container"
+             aria-label="Main navigation">
+
+            <a href="../index.html" class="header__logo">
+                ElementalCodex
+            </a>
+
+            <button class="header__toggle"
+                    type="button"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false"
+                    aria-controls="main-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="header__menu" id="main-menu">
+
+                <li class="header__menu-item">
+                    <a href="../index.html"
+                       class="header__link">
+                        Home
+                    </a>
+                </li>
+
+                <li class="header__menu-item">
+                    <a href="../index.html#latest-projects"
+                       class="header__link">
+                        Elements
+                    </a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+    <main id="main">
+
+        <article class="element-page element-page--life">
+
+            <div class="element-page__container container">
+
+                <header class="element-page__intro">
+
+                    <h1 class="element-page__title">Life</h1>
+
+                    <p class="element-page__subtitle">
+                        Cellular Automata &middot; Emergence &middot; Artificial Life
+                    </p>
+
+                </header>
+
+                <section class="element-page__experience"
+                         aria-label="Interactive cellular automata simulation">
+
+                    <div class="element-page__stage">
+
+                        <div class="element-page__stats">
+
+                            <span>
+                                Generation:
+                                <strong id="life-generation">0</strong>
+                            </span>
+
+                            <span>
+                                Population:
+                                <strong id="life-population">0</strong>
+                            </span>
+
+                        </div>
+
+                        <div id="life-canvas"
+                             class="element-page__canvas">
+                        </div>
+
+                        <div class="element-page__controls">
+
+                            <button id="life-pause"
+                                    class="button button--element"
+                                    type="button">
+                                Pause
+                            </button>
+
+                            <button id="life-restart"
+                                    class="button button--element"
+                                    type="button">
+                                Restart
+                            </button>
+
+                            <button id="life-step"
+                                    class="button button--element"
+                                    type="button">
+                                Next Generation
+                            </button>
+
+                            <button id="life-clear"
+                                    class="button button--element"
+                                    type="button">
+                                Clear
+                            </button>
+
+                            <button id="life-capture"
+                                    class="button button--element"
+                                    type="button">
+                                Capture Artwork
+                            </button>
+
+                        </div>
+
+                        <p class="element-page__instructions">
+                            Pause the simulation to create your own organisms.
+                            Click or drag to paint living cells.
+                            Begin on a living cell to erase cells.
+                            Change the rules and restart to explore
+                            alternative cellular universes.
+                        </p>
+
+                    </div>
+
+                    <details class="element-page__manual" open>
+
+                        <summary>Manual controls</summary>
+
+                        <div class="element-page__sliders">
+
+                            <label for="life-preset">
+                                Preset
+                            </label>
+
+                            <select id="life-preset" disabled>
+
+                                <option value="default">
+                                    Default
+                                </option>
+
+                            </select>
+
+                            <p id="life-preset-description"
+                               aria-live="polite">
+                                Loading presets...
+                            </p>
+
+                            <button id="life-load-preset"
+                                    class="button button--element"
+                                    type="button"
+                                    disabled>
+                                Reload Preset
+                            </button>
+
+                            <!-- Speed -->
+
+                            <div class="element-page__parameter">
+
+                                <label for="life-speed">
+                                    Generations per second
+                                </label>
+
+                                <output id="life-speed-value"
+                                        for="life-speed">
+                                    12
+                                </output>
+
+                            </div>
+
+                            <input type="range"
+                                   id="life-speed"
+                                   min="1"
+                                   max="30"
+                                   value="12">
+
+                            <!-- Density -->
+
+                            <div class="element-page__parameter">
+
+                                <label for="life-density">
+                                    Population density
+                                </label>
+
+                                <output id="life-density-value"
+                                        for="life-density">
+                                    30%
+                                </output>
+
+                            </div>
+
+                            <input type="range"
+                                   id="life-density"
+                                   min="5"
+                                   max="80"
+                                   value="30">
+
+                            <button id="life-randomize"
+                                    class="button button--element"
+                                    type="button">
+                                Randomize
+                            </button>
+
+                            <!-- Brush -->
+
+                            <div class="element-page__parameter">
+
+                                <label for="life-brush">
+                                    Brush size
+                                </label>
+
+                                <output id="life-brush-value"
+                                        for="life-brush">
+                                    1 × 1
+                                </output>
+
+                            </div>
+
+                            <input type="range"
+                                   id="life-brush"
+                                   min="1"
+                                   max="9"
+                                   step="2"
+                                   value="1">
+
+                            <!-- Rules -->
+
+                            <label for="life-rules">
+                                Rule system
+                            </label>
+
+                            <select id="life-rules">
+
+                                <option value="conway">
+                                    Conway's Game of Life
+                                </option>
+
+                                <option value="highlife">
+                                    HighLife
+                                </option>
+
+                                <option value="seeds">
+                                    Seeds
+                                </option>
+
+                                <option value="daynight">
+                                    Day &amp; Night
+                                </option>
+
+                                <option value="replicator">
+                                    Replicator
+                                </option>
+
+                            </select>
+
+                            <!-- Palette -->
+
+                            <label for="life-palette">
+                                Color palette
+                            </label>
+
+                            <select id="life-palette">
+
+                                <option value="genesis">
+                                    Genesis
+                                </option>
+
+                                <option value="alien">
+                                    Alien
+                                </option>
+
+                                <option value="cybernetic">
+                                    Cybernetic
+                                </option>
+
+                                <option value="gold">
+                                    Liquid Gold
+                                </option>
+
+                            </select>
+
+                            <!-- Organisms -->
+
+                            <label for="life-organism">
+                                Organism
+                            </label>
+
+                            <select id="life-organism">
+
+                                <option value="block">
+                                    Block
+                                </option>
+
+                                <option value="blinker">
+                                    Blinker
+                                </option>
+
+                                <option value="glider">
+                                    Glider
+                                </option>
+
+                                <option value="rpentomino">
+                                    R-pentomino
+                                </option>
+
+                                <option value="acorn">
+                                    Acorn
+                                </option>
+
+                                <option value="spaceship">
+                                    Lightweight Spaceship
+                                </option>
+
+                            </select>
+
+                            <button id="life-insert"
+                                    class="button button--element"
+                                    type="button">
+                                Insert Organism
+                            </button>
+
+                        </div>
+
+                    </details>
+
+                </section>
+
+                <section class="element-page__science">
+
+                    <h2 class="element-page__heading">
+                        The Science of Life
+                    </h2>
+
+                    <p>
+                        Simple rules governing birth, survival and death
+                        can produce remarkably complex behavior.
+                        Explore Conway's Game of Life and discover how
+                        organized structures emerge without a central
+                        controller.
+                    </p>
+
+                    <div class="element-page__concepts">
+
+                        <article class="concept-card">
+
+                            <h3>Cellular Automata</h3>
+
+                            <p>
+                                Individual cells change state according
+                                to rules involving their neighbors.
+                            </p>
+
+                        </article>
+
+                        <article class="concept-card">
+
+                            <h3>Emergence</h3>
+
+                            <p>
+                                Complex structures arise from simple
+                                local interactions.
+                            </p>
+
+                        </article>
+
+                        <article class="concept-card">
+
+                            <h3>Self-Organization</h3>
+
+                            <p>
+                                Patterns develop, reproduce or move
+                                without centralized instructions.
+                            </p>
+
+                        </article>
+
+                    </div>
+
+                </section>
+
+                <div class="element-page__navigation">
+
+                    <a href="../index.html#latest-projects"
+                       class="button button--secondary">
+                        &larr; Return to the Elements
+                    </a>
+
+                </div>
+
+            </div>
+
+        </article>
+
+    </main>
+
+    <footer class="footer"></footer>
+
+</body>
+
+</html>

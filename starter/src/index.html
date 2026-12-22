@@ -1,36 +1,28 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1">
-
-    <meta name="description"
-          content="ElementalCodex - An educational showcase exploring science, technology, and creativity.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="ElementalCodex - An educational showcase exploring science, technology, and creativity.">
 
     <title>ElementalCodex | Educational Technology Portfolio</title>
 
     <link rel="stylesheet" href="../dist/main.css">
 
-    <link rel="preconnect"
-          href="https://fonts.googleapis.com">
-
-    <link rel="preconnect"
-          href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Lato:ital,wght@0,400;0,700;1,400&display=swap"
-          rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 
     <script src="js/main.js" defer></script>
-
-
 </head>
 
 <body id="body">
 
-    <!-- HEADER -->
+    <a class="skip-link" href="#main">
+        Skip to main content
+    </a>
 
     <header class="header">
 
@@ -46,37 +38,27 @@
                     aria-label="Open navigation menu"
                     aria-expanded="false"
                     aria-controls="main-menu">
-
                 <span></span>
                 <span></span>
                 <span></span>
-
             </button>
 
             <ul class="header__menu" id="main-menu">
 
                 <li class="header__menu-item">
-                    <a href="#skills" class="header__link">
-                        Skills
-                    </a>
+                    <a href="#skills" class="header__link">Skills</a>
                 </li>
 
                 <li class="header__menu-item">
-                    <a href="#latest-projects" class="header__link">
-                        Projects
-                    </a>
+                    <a href="#latest-projects" class="header__link">Projects</a>
                 </li>
 
                 <li class="header__menu-item">
-                    <a href="#resume" class="header__link">
-                        Resume
-                    </a>
+                    <a href="#resume" class="header__link">Resume</a>
                 </li>
 
                 <li class="header__menu-item">
-                    <a href="#contact" class="header__link">
-                        Contact
-                    </a>
+                    <a href="#contact" class="header__link">Contact</a>
                 </li>
 
             </ul>
@@ -85,11 +67,7 @@
 
     </header>
 
-    <!-- MAIN CONTENT -->
-
-    <main id="main">
-
-        <!-- INTRO BANNER -->
+    <main id="main" tabindex="-1">
 
         <section id="bio" class="bio">
 
@@ -150,8 +128,6 @@
 
         </section>
 
-        <!-- ELEMENTAL PROJECTS -->
-
         <section id="latest-projects" class="latest-projects">
 
             <div class="latest-projects__container container">
@@ -167,29 +143,27 @@
 
                 <div class="latest-projects__grid">
 
-                    <!-- FIRE -->
-
                     <a href="elements/fire.html"
                        class="element-card element-card--fire">
 
-                       <div class="element-card__media">
+                        <div class="element-card__media">
+
                             <img src="img/fire.png"
-                                alt="Glowing orange and yellow particles forming a simulated flame">
-                      </div>
+                                 alt="Glowing particles forming a simulated flame">
+
+                        </div>
 
                         <div class="element-card__content">
 
-                            <h3 class="element-card__title">
-                                Fire
-                            </h3>
+                            <h3 class="element-card__title">Fire</h3>
 
                             <p class="element-card__subtitle">
                                 Particle Systems
                             </p>
 
                             <p class="element-card__description">
-                                Explore motion, forces and the
-                                behavior of particles.
+                                Explore motion, forces and
+                                the behavior of particles.
                             </p>
 
                             <span class="element-card__link">
@@ -200,21 +174,19 @@
 
                     </a>
 
-                    <!-- WATER -->
-
                     <a href="elements/water.html"
                        class="element-card element-card--water">
 
                         <div class="element-card__media">
+
                             <img src="img/water.png"
-                                alt="Colorful ripples and wave interference patterns">
+                                 alt="Colorful ripples and wave interference patterns">
+
                         </div>
 
                         <div class="element-card__content">
 
-                            <h3 class="element-card__title">
-                                Water
-                            </h3>
+                            <h3 class="element-card__title">Water</h3>
 
                             <p class="element-card__subtitle">
                                 Wave Simulation
@@ -233,20 +205,19 @@
 
                     </a>
 
-                    <!-- LIFE -->
-
                     <a href="elements/life.html"
                        class="element-card element-card--life">
 
                         <div class="element-card__media">
-                            <span>Life</span>
+
+                            <img src="img/life.png"
+                                 alt="An evolving pattern of living cells in a cellular automata simulation">
+
                         </div>
 
                         <div class="element-card__content">
 
-                            <h3 class="element-card__title">
-                                Life
-                            </h3>
+                            <h3 class="element-card__title">Life</h3>
 
                             <p class="element-card__subtitle">
                                 Cellular Automata
@@ -267,16 +238,117 @@
 
                 </div>
 
+                <div class="latest-projects__actions">
+
+                    <a href="#about"
+                       class="button button--secondary">
+                        Discover the Codex
+                    </a>
+
+                </div>
+
             </div>
 
         </section>
 
+        <section id="about" class="about">
+
+            <div class="about__container container">
+
+                <h2 class="about__title">
+                    Behind the Codex
+                </h2>
+
+                <p class="about__eyebrow">
+                    A message from the creator
+                </p>
+
+                <p>
+                    My name is Marcelo Antunes. I am a computer
+                    science and technology educator interested
+                    in artificial intelligence, mathematics,
+                    programming and creative computing.
+                </p>
+
+                <p>
+                    ElementalCodex is an educational project
+                    designed to make complex ideas accessible
+                    through experimentation, storytelling
+                    and interactive experiences.
+                </p>
+
+                <p>
+                    This first version was developed as part
+                    of my front-end development studies at
+                    Udacity. It combines responsive web design
+                    with interactive computational simulations.
+                </p>
+
+                <div id="skills" class="about__section">
+
+                    <h3>Skills</h3>
+
+                    <ul class="about__skills">
+                        <li>HTML5</li>
+                        <li>CSS and SCSS</li>
+                        <li>JavaScript</li>
+                        <li>p5.js</li>
+                        <li>Responsive Design</li>
+                        <li>Web Accessibility</li>
+                        <li>Python</li>
+                        <li>Computer Science Education</li>
+                    </ul>
+
+                </div>
+
+                <div id="resume" class="about__section">
+
+                    <h3>Professional Background</h3>
+
+                    <p>
+                        Computer science and technology educator
+                        with interests in programming, robotics,
+                        game design, artificial intelligence
+                        and educational technology.
+                    </p>
+
+                </div>
+
+                <div id="contact" class="about__section">
+
+                    <h3>Contact</h3>
+
+                    <p>
+                        Explore my development projects
+                        on GitHub.
+                    </p>
+
+                    <a href="https://github.com/elementalcodex"
+                       class="button button--secondary">
+                        GitHub Profile
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
 
     </main>
 
-    <!-- FOOTER -->
+    <footer class="footer">
 
-    <footer class="footer"></footer>
+        <div class="footer__container container">
+
+            <p>
+                &copy; 2026 Marcelo Antunes | ElementalCodex
+            </p>
+
+            <a href="#body">Back to top &uarr;</a>
+
+        </div>
+
+    </footer>
 
 </body>
 

@@ -1,6 +1,7 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -23,7 +24,8 @@
 <body id="body">
 
     <header class="header">
-        <nav class="header__nav container" aria-label="Main navigation">
+        <nav class="header__nav container"
+             aria-label="Main navigation">
 
             <a href="../index.html" class="header__logo">
                 ElementalCodex
@@ -41,10 +43,17 @@
 
             <ul class="header__menu" id="main-menu">
                 <li class="header__menu-item">
-                    <a href="../index.html" class="header__link">Home</a>
+                    <a href="../index.html"
+                       class="header__link">
+                        Home
+                    </a>
                 </li>
+
                 <li class="header__menu-item">
-                    <a href="../index.html#latest-projects" class="header__link">Elements</a>
+                    <a href="../index.html#latest-projects"
+                       class="header__link">
+                        Elements
+                    </a>
                 </li>
             </ul>
 
@@ -58,110 +67,187 @@
             <div class="element-page__container container">
 
                 <header class="element-page__intro">
+
                     <h1 class="element-page__title">Water</h1>
 
                     <p class="element-page__subtitle">
                         Waves &middot; Interference &middot; Propagation
                     </p>
+
                 </header>
 
                 <section class="element-page__experience"
                          aria-label="Interactive water simulation">
 
-                    <div id="water-canvas"
-                         class="element-page__canvas">
+                    <div class="element-page__stage">
+
+                        <div id="water-canvas"
+                             class="element-page__canvas">
+                        </div>
+
+                        <div class="element-page__controls">
+
+                            <button id="water-pause"
+                                    class="button button--element"
+                                    type="button">
+                                Pause
+                            </button>
+
+                            <button id="water-restart"
+                                    class="button button--element"
+                                    type="button">
+                                Restart
+                            </button>
+
+                            <button id="water-clear"
+                                    class="button button--element"
+                                    type="button">
+                                Clear
+                            </button>
+
+                            <button id="water-capture"
+                                    class="button button--element"
+                                    type="button">
+                                Capture Artwork
+                            </button>
+
+                        </div>
+
+                        <p class="element-page__instructions">
+                            Click or drag across the surface to generate waves.
+                            Change the parameters and restart to explore
+                            how the same initial ripples evolve differently.
+                        </p>
+
                     </div>
 
-                    <div class="element-page__controls">
-                        <button id="water-ripple"
-                                class="button button--element"
-                                type="button">
-                                Create Ripple
-                        </button>   
-                        <button id="water-pause"
-                                class="button button--element"
-                                type="button">
-                            Pause
-                        </button>
-
-                        <button id="water-reset"
-                                class="button button--element"
-                                type="button">
-                            Reset
-                        </button>
-                        <button id="water-capture"
-                            class="button button--element"
-                            type="button">
-                            Capture Artwork
-                        </button>
-                    </div>
-
-                    <p class="element-page__instructions">
-                        Click or drag across the surface to generate waves.
-                        Observe how the ripples interact.
-                    </p>
-
-                    <details class="element-page__manual">
+                    <details class="element-page__manual" open>
 
                         <summary>Manual controls</summary>
 
                         <div class="element-page__sliders">
 
-                            <label for="water-amplitude">
-                                Amplitude
+                            <label for="water-preset">
+                                Preset
                             </label>
-                            <input type="range"
-                                id="water-amplitude"
-                                min="20"
-                                max="300"
-                                value="180">
 
-                            <label for="water-radius">
-                                Ripple size
-                            </label>
-                            <input type="range"
-                                id="water-radius"
-                                min="2"
-                                max="20"
-                                value="5">
+                            <select id="water-preset" disabled>
+                                <option value="default">
+                                    Default
+                                </option>
+                            </select>
 
-                            <label for="water-speed">
-                                Propagation speed
-                            </label>
-                            <input type="range"
-                                id="water-speed"
-                                min="1"
-                                max="3"
-                                step="0.1"
-                                value="1">
+                            <p id="water-preset-description"
+                               aria-live="polite">
+                                Loading presets...
+                            </p>
 
-                            <label for="water-damping">
-                                Damping
-                            </label>
+                            <button id="water-load-preset"
+                                    class="button button--element"
+                                    type="button"
+                                    disabled>
+                                Reload Preset
+                            </button>
+
+                            <div class="element-page__parameter">
+                                <label for="water-amplitude">
+                                    Amplitude
+                                </label>
+
+                                <output id="water-amplitude-value"
+                                        for="water-amplitude">
+                                    180
+                                </output>
+                            </div>
+
                             <input type="range"
-                                id="water-damping"
-                                min="0.950"
-                                max="0.999"
-                                step="0.001"
-                                value="0.985">
+                                   id="water-amplitude"
+                                   min="20"
+                                   max="300"
+                                   value="180">
+
+                            <div class="element-page__parameter">
+                                <label for="water-radius">
+                                    Ripple size
+                                </label>
+
+                                <output id="water-radius-value"
+                                        for="water-radius">
+                                    5
+                                </output>
+                            </div>
+
+                            <input type="range"
+                                   id="water-radius"
+                                   min="2"
+                                   max="20"
+                                   value="5">
+
+                            <div class="element-page__parameter">
+                                <label for="water-speed">
+                                    Propagation speed
+                                </label>
+
+                                <output id="water-speed-value"
+                                        for="water-speed">
+                                    1.0
+                                </output>
+                            </div>
+
+                            <input type="range"
+                                   id="water-speed"
+                                   min="1"
+                                   max="3"
+                                   step="0.1"
+                                   value="1">
+
+                            <div class="element-page__parameter">
+                                <label for="water-damping">
+                                    Damping
+                                </label>
+
+                                <output id="water-damping-value"
+                                        for="water-damping">
+                                    0.985
+                                </output>
+                            </div>
+
+                            <input type="range"
+                                   id="water-damping"
+                                   min="0.950"
+                                   max="0.999"
+                                   step="0.001"
+                                   value="0.985">
 
                             <label for="water-palette">
                                 Color palette
                             </label>
+
                             <select id="water-palette">
+
                                 <option value="bioluminescence">
                                     Bioluminescence
                                 </option>
+
                                 <option value="ocean">
                                     Deep Ocean
                                 </option>
+
                                 <option value="gold">
                                     Liquid Gold
                                 </option>
+
                                 <option value="iridescence">
                                     Iridescence
                                 </option>
+
                             </select>
+
+                            <button id="water-ripple"
+                                    class="button button--element"
+                                    type="button">
+                                Create Ripple
+                            </button>
 
                         </div>
 
@@ -202,8 +288,8 @@
                         <article class="concept-card">
                             <h3>Damping</h3>
                             <p>
-                                Waves gradually lose energy,
-                                allowing the surface to return to rest.
+                                Waves gradually lose energy, allowing
+                                the surface to return to rest.
                             </p>
                         </article>
 
@@ -212,10 +298,12 @@
                 </section>
 
                 <div class="element-page__navigation">
+
                     <a href="../index.html#latest-projects"
                        class="button button--secondary">
                         &larr; Return to the Elements
                     </a>
+
                 </div>
 
             </div>
@@ -227,4 +315,5 @@
     <footer class="footer"></footer>
 
 </body>
+
 </html>

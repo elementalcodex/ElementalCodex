@@ -1,272 +1,470 @@
+
 function createFireSketch(options = {}) {
-
     return (p) => {
+        const width = options.width ?? 680;
+        const height = options.height ?? 380;
 
-        const particles = [];
+        const defaults = {
+            intensity: 50,
+            wind: 0,
+            turbulence: 30,
+            size: 50,
+            lifespan: 50,
+            buoyancy: 60,
+            persistence: 40,
+            palette: 'inferno'
+        };
 
-        let heat = 0.5;
-        let targetHeat = 0.5;
+        const palettes = {
+            inferno: [
+                '#641818', '#d83c12',
+                '#ff9426', '#fff4b8'
+            ],
+            plasma: [
+                '#331066', '#8735dc',
+                '#ed58e9', '#fce2ff'
+            ],
+            ion: [
+                '#092b80', '#1469de',
+                '#46dcff', '#e4ffff'
+            ],
+            alchemical: [
+                '#164b46', '#319c83',
+                '#d4b56d', '#fff0bd'
+            ],
+            ghost: [
+                '#293747', '#657e94',
+                '#c4dce5', '#ffffff'
+            ]
+        };
 
-        let windX = 0;
-        let manualWind = 0;
-        let windY = 0;
+        let settings = { ...defaults };
 
+        let initialSources = [[0.5, 0.88]];
+        let initialSeed = 12;
+
+        let particles = [];
+        let sources = [];
+
+        let gustX = 0;
+        let gustY = 0;
         let previousPointer = null;
 
-        const canvasWidth = options.width ?? 680;
-        const canvasHeight = options.height ?? 380;
-        const sensitivity = options.sensitivity ?? 1.6;
-        const interactive = options.interactive ?? true;
+        const maxParticles = 6000;
+        const maxSources = 12;
 
-        // PARTICLE CLASS
-
-        class Particle {
-
-            constructor() {
-
-                this.x = p.width / 2
-                    + p.random(-1, 1) * (14 + heat * 50);
-
-                this.y = p.height * 0.9 + p.random(8);
-
-                this.vx = p.random(-1, 1);
-
-                this.vy = -0.7
-                    - p.random(1 + heat * 4.8);
-
-                this.life = 1;
-                this.decay = p.random(0.009, 0.021);
-
-                this.radius = p.random(
-                    1.5,
-                    3.5 + heat * 6
-                );
-            }
-
-            update(dt) {
-                const totalWind = windX + manualWind;
-
-                this.vx += (
-                    (totalWind * 0.25 - this.vx) * 0.055
-                    + p.random(-0.125, 0.125)
-                ) * dt;
-
-                this.x += (this.vx + totalWind * 0.25) * dt;
-
-                this.y += (this.vy + windY * 0.18) * dt;
-
-                this.life -= this.decay * dt;
-            }
-
-            display() {
-
-                const r = this.radius
-                    * (0.4 + this.life * 0.8);
-
-                const green = 35 + this.life * 185;
-                const blue = this.life ** 2 * 130;
-
-                p.noStroke();
-
-                // Outer glow
-                p.fill(
-                    255,
-                    green,
-                    blue,
-                    this.life * 30
-                );
-
-                p.circle(this.x, this.y, r * 4.6);
-
-                // Bright inner particle
-                p.fill(
-                    255,
-                    green,
-                    blue,
-                    this.life * 165
-                );
-
-                p.circle(this.x, this.y, r * 2);
-            }
-
-            isDead() {
-
-                return this.life <= 0
-                    || this.x < -40
-                    || this.x > p.width + 40
-                    || this.y < -40
-                    || this.y > p.height + 40;
+        function notifySceneChange() {
+            if (typeof options.onSceneChange === 'function') {
+                options.onSceneChange();
             }
         }
 
-        // POINTER INTERACTION
-
-        function handlePointer(event) {
-
-            const rect =
-                event.currentTarget.getBoundingClientRect();
-
-            const x =
-                (event.clientX - rect.left)
-                * p.width / rect.width;
-
-            const y =
-                (event.clientY - rect.top)
-                * p.height / rect.height;
-
-            // Vertical position controls intensity
-            targetHeat = p.map(
-                y, 0, p.height, 1, 0.03, true
-            );
-
-            if (previousPointer) {
-
-                const elapsed = Math.max(
-                    8,
-                    event.timeStamp - previousPointer.time
-                );
-
-                // Pointer velocity
-                const vx =
-                    (x - previousPointer.x) * 16.67 / elapsed;
-
-                const vy =
-                    (y - previousPointer.y) * 16.67 / elapsed;
-
-                // Persistent wind vector
-                windX = p.constrain(
-                    windX * 0.55 + vx * sensitivity * 0.45,
-                    -28, 28
-                );
-
-                windY = p.constrain(
-                    windY * 0.55 + vy * sensitivity * 0.22,
-                    -15, 15
-                );
+        function addSource(x, y) {
+            if (sources.length >= maxSources) {
+                sources.shift();
             }
 
-            previousPointer = {
+            const source = {
                 x,
                 y,
-                time: event.timeStamp
+                accumulator: 0
+            };
+
+            sources.push(source);
+
+            return source;
+        }
+
+        function createParticle(source) {
+            return {
+                x: source.x + p.random(-8, 8),
+                y: source.y + p.random(-3, 3),
+                vx: p.random(-0.7, 0.7),
+                vy: p.random(-2.4, -0.6),
+                age: 0,
+
+                lifespan:
+                    p.random(25, 65) *
+                    (0.4 + settings.lifespan / 50),
+
+                radius:
+                    p.random(3, 12) *
+                    (0.3 + settings.size / 50),
+
+                seed: p.random(1000)
             };
         }
 
-        p.setIntensity = (value) => {
-            targetHeat = p.constrain(value, 0.03, 1);
-        };
+        function emitParticles(dt = 1) {
+            const rate =
+                settings.intensity / 100 * 24;
 
-        p.setWind = (value) => {
-            manualWind = p.constrain(value, -1, 1) * 20;
-        };
+            for (const source of sources) {
+                source.accumulator += rate * dt;
 
-        p.resetSimulation = () => {
-            particles.length = 0;
+                while (source.accumulator >= 1) {
+                    source.accumulator--;
 
-            heat = 0.5;
-            targetHeat = 0.5;
+                    if (particles.length < maxParticles) {
+                        particles.push(
+                            createParticle(source)
+                        );
+                    }
+                }
+            }
+        }
 
-            windX = 0;
-            manualWind = 0;
-            windY = 0;
+        function updateParticles(dt = 1) {
+            const wind =
+                0.12 * settings.wind / 100;
 
-            previousPointer = null;
+            const buoyancy =
+                0.12 * settings.buoyancy / 100;
 
-            p.blendMode(p.BLEND);
-            p.background(11, 19, 43);
-        };
+            const turbulence =
+                0.35 * settings.turbulence / 100;
 
+            const drag = Math.pow(0.985, dt);
 
+            for (const particle of particles) {
+                const noiseX =
+                    p.noise(
+                        particle.seed,
+                        particle.age * 0.045
+                    ) * 2 - 1;
 
+                const noiseY =
+                    p.noise(
+                        particle.seed + 100,
+                        particle.age * 0.045
+                    ) * 2 - 1;
 
-        // SETUP
-        p.setup = () => {
+                particle.vx += (
+                    wind +
+                    noiseX * turbulence +
+                    gustX * 0.025
+                ) * dt;
 
-            const canvas = p.createCanvas(
-                canvasWidth,
-                canvasHeight
+                particle.vy += (
+                    -buoyancy +
+                    noiseY * turbulence +
+                    gustY * 0.025
+                ) * dt;
+
+                particle.vx *= drag;
+                particle.vy *= drag;
+
+                particle.x += particle.vx * dt;
+                particle.y += particle.vy * dt;
+                particle.age += dt;
+            }
+
+            particles = particles.filter(
+                particle =>
+                    particle.age < particle.lifespan &&
+                    particle.x > -80 &&
+                    particle.x < width + 80 &&
+                    particle.y > -80 &&
+                    particle.y < height + 80
             );
 
-            p.pixelDensity(1);
-            p.frameRate(60);
-            p.background(11, 19, 43);
+            gustX *= Math.pow(0.92, dt);
+            gustY *= Math.pow(0.92, dt);
+        }
 
-            if (interactive) {
+        function renderFire(clear = false) {
+            p.blendMode(p.BLEND);
 
-                canvas.elt.addEventListener(
-                    'pointermove',
-                    handlePointer
+            const alpha = clear
+                ? 255
+                : 255 - settings.persistence * 2.4;
+
+            p.background(11, 19, 43, alpha);
+
+            p.blendMode(p.ADD);
+            p.noStroke();
+
+            const colors = palettes[settings.palette]
+                .map(color => p.color(color));
+
+            for (const particle of particles) {
+                const life = p.constrain(
+                    1 - particle.age / particle.lifespan,
+                    0,
+                    1
                 );
 
-                canvas.elt.addEventListener(
-                    'pointerleave',
-                    () => {
-                        previousPointer = null;
-                    }
+                const position = life * 3;
+
+                const index = Math.min(
+                    Math.floor(position),
+                    2
+                );
+
+                const color = p.lerpColor(
+                    colors[index],
+                    colors[index + 1],
+                    position - index
+                );
+
+                const radius =
+                    particle.radius *
+                    (0.35 + 0.65 * life);
+
+                color.setAlpha(18 * life);
+                p.fill(color);
+                p.circle(
+                    particle.x,
+                    particle.y,
+                    radius * 3
+                );
+
+                color.setAlpha(65 * life);
+                p.fill(color);
+                p.circle(
+                    particle.x,
+                    particle.y,
+                    radius * 1.6
+                );
+
+                color.setAlpha(130 * life);
+                p.fill(color);
+                p.circle(
+                    particle.x,
+                    particle.y,
+                    radius * 0.65
                 );
             }
 
-            if (window.matchMedia(
-                '(prefers-reduced-motion: reduce)'
-            ).matches) {
+            p.blendMode(p.BLEND);
+        }
+
+        function warmUpSource(source) {
+            const count = Math.min(
+                80,
+                Math.ceil(settings.intensity * 0.8)
+            );
+
+            for (let i = 0; i < count; i++) {
+                if (particles.length >= maxParticles) {
+                    break;
+                }
+
+                const particle = createParticle(source);
+
+                particle.age = p.random(
+                    0,
+                    particle.lifespan * 0.6
+                );
+
+                particle.y +=
+                    particle.vy * particle.age;
+
+                particle.x += p.random(-12, 12);
+
+                particles.push(particle);
+            }
+        }
+
+        function clearScene() {
+            particles = [];
+            sources = [];
+
+            gustX = 0;
+            gustY = 0;
+
+            previousPointer = null;
+        }
+
+        // Recreate the original sources using
+        // the current parameter values.
+
+        function restartScene() {
+            clearScene();
+
+            p.randomSeed(initialSeed);
+            p.noiseSeed(initialSeed);
+
+            for (const [x, y] of initialSources) {
+                addSource(x * width, y * height);
+            }
+
+            // Fire needs a brief warm-up to make
+            // its persistent emitters visible.
+
+            for (let step = 0; step < 45; step++) {
+                emitParticles(1);
+                updateParticles(1);
+            }
+
+            renderFire(true);
+        }
+
+        // Restore preset settings and source positions.
+
+        p.loadPreset = (preset) => {
+            settings = {
+                ...defaults,
+                ...preset.settings
+            };
+
+            initialSources = preset.sources.map(
+                ([x, y]) => [x, y]
+            );
+
+            initialSeed = Number.isFinite(preset.seed)
+                ? preset.seed
+                : 12;
+
+            restartScene();
+        };
+
+        // Preserve current parameters.
+
+        p.restartSimulation = () => {
+            restartScene();
+        };
+
+        p.clearFire = () => {
+            clearScene();
+            renderFire(true);
+        };
+
+        p.restoreDefaults = () => {
+            settings = { ...defaults };
+            renderFire(true);
+        };
+
+        p.setParameter = (name, value) => {
+            if (
+                Object.prototype.hasOwnProperty.call(
+                    defaults, name
+                ) &&
+                name !== 'palette'
+            ) {
+                settings[name] = value;
+            }
+        };
+
+        p.setPalette = (name) => {
+            if (palettes[name]) {
+                settings.palette = name;
+                renderFire(true);
+            }
+        };
+
+        p.createFire = () => {
+            const source = addSource(
+                p.random(width * 0.15, width * 0.85),
+                p.random(height * 0.45, height * 0.9)
+            );
+
+            warmUpSource(source);
+            notifySceneChange();
+
+            if (!p.isLooping()) {
+                renderFire();
+            }
+        };
+
+        function getPointer(event) {
+            const rect =
+                event.currentTarget.getBoundingClientRect();
+
+            return {
+                x: (event.clientX - rect.left) *
+                    width / rect.width,
+
+                y: (event.clientY - rect.top) *
+                    height / rect.height
+            };
+        }
+
+        p.setup = () => {
+            const canvas = p.createCanvas(width, height);
+
+            p.pixelDensity(1);
+            p.frameRate(60);
+
+            canvas.elt.addEventListener(
+                'pointerdown',
+                event => {
+                    if (event.button !== 0) return;
+
+                    const point = getPointer(event);
+
+                    const source = addSource(
+                        point.x,
+                        point.y
+                    );
+
+                    warmUpSource(source);
+                    notifySceneChange();
+
+                    if (!p.isLooping()) {
+                        renderFire();
+                    }
+                }
+            );
+
+            canvas.elt.addEventListener(
+                'pointermove',
+                event => {
+                    const point = getPointer(event);
+
+                    if (previousPointer) {
+                        gustX = p.constrain(
+                            (point.x - previousPointer.x)
+                                * 0.5,
+                            -20,
+                            20
+                        );
+
+                        gustY = p.constrain(
+                            (point.y - previousPointer.y)
+                                * 0.5,
+                            -20,
+                            20
+                        );
+                    }
+
+                    previousPointer = point;
+                }
+            );
+
+            function clearPointer() {
+                previousPointer = null;
+            }
+
+            canvas.elt.addEventListener(
+                'pointerleave', clearPointer
+            );
+
+            canvas.elt.addEventListener(
+                'pointercancel', clearPointer
+            );
+
+            restartScene();
+
+            if (
+                window.matchMedia(
+                    '(prefers-reduced-motion: reduce)'
+                ).matches
+            ) {
                 p.noLoop();
             }
         };
 
-        // ANIMATION LOOP
-
         p.draw = () => {
-
             const dt = p.constrain(
                 p.deltaTime / 16.67,
                 0.1,
                 2
             );
 
-            // Smooth intensity transitions
-            heat = p.lerp(
-                heat,
-                targetHeat,
-                1 - Math.pow(0.945, dt)
-            );
-
-            // Wind gradually dissipates
-            windX *= Math.pow(0.95, dt);
-            windY *= Math.pow(0.94, dt);
-
-            // Generate new particles
-            const emission = Math.round(
-                (2 + heat * 27) * dt
-            );
-
-            for (let i = 0; i < emission; i++) {
-
-                if (particles.length < 2500) {
-                    particles.push(new Particle());
-                }
-            }
-
-            // Semi-transparent background creates trails
-            p.blendMode(p.BLEND);
-            p.background(11, 19, 43, 72);
-
-            // Additive blending creates luminous fire
-            p.blendMode(p.ADD);
-
-            for (let i = particles.length - 1; i >= 0; i--) {
-
-                const particle = particles[i];
-
-                particle.update(dt);
-
-                if (particle.isDead()) {
-                    particles.splice(i, 1);
-                } else {
-                    particle.display();
-                }
-            }
-
-            p.blendMode(p.BLEND);
+            emitParticles(dt);
+            updateParticles(dt);
+            renderFire();
         };
     };
 }

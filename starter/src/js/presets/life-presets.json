@@ -1,0 +1,101 @@
+
+[
+    {
+        "id": "default",
+        "name": "Default",
+        "description": "The original Conway's Game of Life simulation.",
+        "seed": 12,
+        "settings": {
+            "speed": 12,
+            "density": 0.30,
+            "brush": 1,
+            "rules": "conway",
+            "palette": "genesis"
+        },
+        "scene": {
+            "type": "random"
+        }
+    },
+    {
+        "id": "primordial-soup",
+        "name": "Primordial Soup",
+        "description": "Order emerges from a sparse population of living cells.",
+        "seed": 101,
+        "settings": {
+            "speed": 12,
+            "density": 0.15,
+            "brush": 1,
+            "rules": "conway",
+            "palette": "genesis"
+        },
+        "scene": {
+            "type": "random"
+        }
+    },
+    {
+        "id": "alien-ecosystem",
+        "name": "Alien Ecosystem",
+        "description": "Explore a universe governed by the alternative rules of HighLife.",
+        "seed": 202,
+        "settings": {
+            "speed": 18,
+            "density": 0.40,
+            "brush": 3,
+            "rules": "highlife",
+            "palette": "alien"
+        },
+        "scene": {
+            "type": "random"
+        }
+    },
+    {
+        "id": "genesis",
+        "name": "Genesis",
+        "description": "Seven living cells become the ancestors of a complex cellular world.",
+        "seed": 303,
+        "settings": {
+            "speed": 24,
+            "density": 0.30,
+            "brush": 1,
+            "rules": "conway",
+            "palette": "genesis"
+        },
+        "scene": {
+            "type": "organism",
+            "organism": "acorn"
+        }
+    },
+    {
+        "id": "invasion",
+        "name": "Invasion",
+        "description": "A small population expands under self-replicating cellular rules.",
+        "seed": 404,
+        "settings": {
+            "speed": 15,
+            "density": 0.20,
+            "brush": 1,
+            "rules": "replicator",
+            "palette": "cybernetic"
+        },
+        "scene": {
+            "type": "organism",
+            "organism": "block"
+        }
+    },
+    {
+        "id": "light-and-darkness",
+        "name": "Light and Darkness",
+        "description": "Living and dead cells obey complementary laws in a symmetrical universe.",
+        "seed": 505,
+        "settings": {
+            "speed": 10,
+            "density": 0.50,
+            "brush": 3,
+            "rules": "daynight",
+            "palette": "gold"
+        },
+        "scene": {
+            "type": "random"
+        }
+    }
+]

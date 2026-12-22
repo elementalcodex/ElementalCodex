@@ -1,14 +1,15 @@
+
 @use '../utils/variables' as v;
 @use '../utils/mixins' as m;
 
 .element-page {
-    padding: v.$space-xl 0;
+    padding: v.$space-lg 0;
 
     &__container {
-        max-width: 1000px;
+        max-width: 1200px;
         display: flex;
         flex-direction: column;
-        gap: v.$space-xl;
+        gap: v.$space-lg;
     }
 
     &__intro {
@@ -26,71 +27,154 @@
         letter-spacing: 0.05em;
     }
 
+    // Shared simulation workspace
+
     &__experience {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        align-items: start;
+        gap: v.$space-md;
+
+        @include m.desktop {
+            grid-template-columns:
+                minmax(0, 1fr) minmax(280px, 320px);
+        }
+
+        &--expanded {
+            @include m.desktop {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+    }
+
+    &__stage {
         display: flex;
         flex-direction: column;
         gap: v.$space-md;
+        min-width: 0;
+
+        @include m.desktop {
+            position: sticky;
+            top: calc(#{v.$header-height} + #{v.$space-md});
+        }
+    }
+
+    &__stats {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: v.$space-md;
+        color: v.$color-text-muted;
+        font-variant-numeric: tabular-nums;
+
+        strong {
+            color: var(--element-color, #{v.$color-primary});
+        }
     }
 
     &__canvas {
-    display: flex;
-    justify-content: center;
-    align-items: center;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        aspect-ratio: 680 / 380;
+        background-color: v.$color-background;
+        border: 1px solid rgba(v.$color-primary, 0.4);
+        border-radius: v.$border-radius;
+        overflow: hidden;
 
-    width: 100%;
-    aspect-ratio: 680 / 380;
-
-    background-color: v.$color-background;
-    border: 1px solid rgba(v.$color-primary, 0.4);
-    border-radius: v.$border-radius;
-    overflow: hidden;
-
-    canvas {
-    display: block;
-    width: 100% !important;
-    height: auto !important;
-    touch-action: none;
-}
-}
+        canvas {
+            display: block;
+            width: 100% !important;
+            height: auto !important;
+            touch-action: none;
+        }
+    }
 
     &__controls {
         display: flex;
         justify-content: center;
         flex-wrap: wrap;
-        gap: v.$space-md;
+        gap: v.$space-sm;
+
+        .button {
+            padding-inline: v.$space-md;
+        }
     }
 
     &__instructions {
         text-align: center;
         color: v.$color-text-muted;
+        font-size: 0.95rem;
     }
-&__manual {
-    padding: v.$space-md;
-    background-color: v.$color-surface;
-    border: 1px solid rgba(v.$color-primary, 0.3);
-    border-radius: v.$border-radius;
 
-    summary {
-        color: var(--element-color, #{v.$color-primary});
-        font-weight: 700;
-        cursor: pointer;
-        padding: v.$space-sm 0;
+    // Manual controls sidebar
+
+    &__manual {
+        min-width: 0;
+        padding: v.$space-md;
+        background-color: v.$color-surface;
+        border: 1px solid rgba(v.$color-primary, 0.3);
+        border-radius: v.$border-radius;
+
+        summary {
+            color: var(--element-color, #{v.$color-primary});
+            font-weight: 700;
+            cursor: pointer;
+            padding: v.$space-sm 0;
+        }
     }
-}
 
     &__sliders {
         display: flex;
         flex-direction: column;
-        gap: v.$space-sm;
-        padding-top: v.$space-md;
+        gap: v.$space-xs;
+        padding-top: v.$space-sm;
+
+        label {
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
 
         input[type='range'] {
             width: 100%;
             min-height: 44px;
+            margin: 0;
             accent-color: var(--element-color, #{v.$color-primary});
+        }
+
+        select {
+            width: 100%;
+            min-height: 44px;
+            padding: v.$space-sm;
+            margin-bottom: v.$space-sm;
+            background-color: v.$color-background;
+            color: v.$color-text;
+            border: 1px solid var(--element-color, #{v.$color-primary});
+            border-radius: v.$border-radius;
+            cursor: pointer;
+        }
+
+        .button {
+            margin-top: v.$space-sm;
+            padding-inline: v.$space-sm;
+            font-size: 0.9rem;
+        }
+
+        output {
+            color: var(--element-color, #{v.$color-primary});
+            font-variant-numeric: tabular-nums;
         }
     }
 
+    &__parameter {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: v.$space-sm;
+    }
+
+    // Educational content
 
     &__science {
         display: flex;
@@ -118,6 +202,8 @@
         justify-content: center;
     }
 
+    // Element themes
+
     &--fire {
         --element-color: #{v.$color-fire};
 
@@ -127,10 +213,18 @@
     }
 
     &--water {
-    --element-color: #{v.$color-water};
+        --element-color: #{v.$color-water};
 
-    .element-page__title {
-        color: v.$color-water;
+        .element-page__title {
+            color: v.$color-water;
+        }
+    }
+
+    &--life {
+        --element-color: #{v.$color-life};
+
+        .element-page__title {
+            color: v.$color-life;
+        }
     }
 }
-}           
