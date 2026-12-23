@@ -271,6 +271,12 @@ function createWaterSketch(options = {}) {
         p.setup = () => {
             const canvas = p.createCanvas(width, height);
 
+            enableCanvasKeyboard(canvas.elt, width, height, 10, (x, y) => {
+                disturb(x, y);
+                notifySceneChange();
+                if (!p.isLooping()) renderWater();
+            });
+
             p.pixelDensity(1);
             p.frameRate(60);
 

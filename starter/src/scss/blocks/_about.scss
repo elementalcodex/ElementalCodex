@@ -3,8 +3,8 @@
 
 .about {
     padding: 4rem 0;
-    background-color: #1c2942;
-    border-top: 1px solid rgba(212, 181, 109, 0.3);
+    background-color: v.$color-surface;
+    border-top: 1px solid rgba(v.$color-primary, 0.3);
 
     &__container {
         max-width: 900px;
@@ -18,7 +18,7 @@
     }
 
     &__eyebrow {
-        color: #61bdb4;
+        color: v.$color-secondary;
         text-transform: uppercase;
         letter-spacing: 0.08em;
         font-size: 0.9rem;
@@ -43,10 +43,10 @@
 
         li {
             padding: 0.5rem 1rem;
-            border: 1px solid #61bdb4;
+            border: 1px solid v.$color-secondary;
             border-radius: 0.5rem;
-            color: #f5f0df;
-            background-color: #0b132b;
+            color: v.$color-text;
+            background-color: v.$color-background;
         }
     }
 }

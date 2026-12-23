@@ -1,3 +1,4 @@
+@use 'utils/variables' as v;
 
 @use 'base/reset';
 @use 'base/typography';
@@ -13,11 +14,6 @@
 @use 'blocks/about';
 @use 'blocks/footer';
 
-.latest-projects__actions {
-    display: flex;
-    justify-content: center;
-    margin-top: 2rem;
-}
 
 .skip-link {
     position: fixed;
@@ -25,8 +21,8 @@
     left: 1rem;
     z-index: 1000;
     padding: 0.75rem 1rem;
-    background-color: #d4b56d;
-    color: #0b132b;
+    background-color: v.$color-primary;
+    color: v.$color-background;
     border-radius: 0.5rem;
     transform: translateY(-200%);
 

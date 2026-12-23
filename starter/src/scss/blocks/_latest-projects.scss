@@ -16,6 +16,12 @@
         margin-bottom: v.$space-lg;
     }
 
+    &__actions {
+        display: flex;
+        justify-content: center;
+        margin-top: v.$space-lg;
+    }
+
     &__grid {
         display: grid;
         grid-template-columns: 1fr;

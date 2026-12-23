@@ -17,11 +17,13 @@
 
     <script src="../js/main.js" defer></script>
     <script src="../js/libraries/p5.min.js" defer></script>
+    <script src="../js/sketches/keyboard-canvas.js" defer></script>
     <script src="../js/sketches/life.js" defer></script>
     <script src="../js/sketches/life-demo.js" defer></script>
 </head>
 
 <body id="body">
+    <a class="skip-link" href="#main">Skip to main content</a>
 
     <header class="header">
 
@@ -64,7 +66,7 @@
 
     </header>
 
-    <main id="main">
+    <main id="main" tabindex="-1">
 
         <article class="element-page element-page--life">
 
@@ -137,7 +139,10 @@
 
                         </div>
 
-                        <p class="element-page__instructions">
+                        <p id="keyboard-instructions" class="element-page__instructions">
+                            Keyboard: Tab to the canvas, use arrow keys to move the cursor, and press Space or Enter to paint, erase, or place the selected organism. Escape returns to Paint Cells. Tab to leave the canvas.
+                        </p>
+                        <p id="life-instructions" class="element-page__instructions" aria-live="polite">
                             Pause the simulation to create your own organisms.
                             Click or drag to paint living cells.
                             Begin on a living cell to erase cells.
@@ -304,6 +309,11 @@
                             </select>
 
                             <!-- Organisms -->
+                            <label for="life-mode">Interaction mode</label>
+                            <select id="life-mode">
+                                <option value="paint">Paint Cells</option>
+                                <option value="place">Place Organism</option>
+                            </select>
 
                             <label for="life-organism">
                                 Organism
@@ -336,12 +346,6 @@
                                 </option>
 
                             </select>
-
-                            <button id="life-insert"
-                                    class="button button--element"
-                                    type="button">
-                                Insert Organism
-                            </button>
 
                         </div>
 
@@ -417,7 +421,7 @@
 
     </main>
 
-    <footer class="footer"></footer>
+    <footer class="footer"><div class="footer__container container"><p>&copy; 2026 Marcelo Antunes | ElementalCodex</p><a href="#body">Back to top &uarr;</a></div></footer>
 
 </body>
 

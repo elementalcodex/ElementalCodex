@@ -72,7 +72,20 @@
         }
     }
 
+    &__keyboard-cursor {
+        position: absolute;
+        width: 16px;
+        height: 16px;
+        border: 2px solid white;
+        border-radius: 50%;
+        box-shadow: 0 0 0 2px black;
+        transform: translate(-50%, -50%);
+        pointer-events: none;
+    }
+
     &__canvas {
+        position: relative;
+        &:focus-within { outline: 3px solid v.$color-secondary; outline-offset: 4px; }
         display: flex;
         justify-content: center;
         align-items: center;

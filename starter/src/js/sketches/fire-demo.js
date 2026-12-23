@@ -1,85 +1,59 @@
 
 const presetInput =
-    document.getElementById('life-preset');
+    document.getElementById('fire-preset');
 
 const presetDescription =
-    document.getElementById('life-preset-description');
+    document.getElementById('fire-preset-description');
 
 const reloadButton =
-    document.getElementById('life-load-preset');
-
-const pauseButton =
-    document.getElementById('life-pause');
-
-const restartButton =
-    document.getElementById('life-restart');
-
-const stepButton =
-    document.getElementById('life-step');
-
-const clearButton =
-    document.getElementById('life-clear');
-
-const captureButton =
-    document.getElementById('life-capture');
-
-const randomizeButton =
-    document.getElementById('life-randomize');
-
-const insertButton =
-    document.getElementById('life-insert');
-
-const rulesInput =
-    document.getElementById('life-rules');
+    document.getElementById('fire-load-preset');
 
 const paletteInput =
-    document.getElementById('life-palette');
+    document.getElementById('fire-palette');
 
-const organismInput =
-    document.getElementById('life-organism');
+const pauseButton =
+    document.getElementById('fire-pause');
 
-const generationOutput =
-    document.getElementById('life-generation');
+const restartButton =
+    document.getElementById('fire-restart');
 
-const populationOutput =
-    document.getElementById('life-population');
+const clearButton =
+    document.getElementById('fire-clear');
+
+const captureButton =
+    document.getElementById('fire-capture');
+
+const createButton =
+    document.getElementById('fire-create');
+
+const defaultsButton =
+    document.getElementById('fire-defaults');
 
 let presets = [];
 let activePresetId = 'default';
 let sceneModified = false;
 
 const defaults = {
-    speed: 12,
-    density: 0.30,
-    brush: 1,
-    rules: 'conway',
-    palette: 'genesis'
+    intensity: 50,
+    wind: 0,
+    turbulence: 30,
+    size: 50,
+    lifespan: 50,
+    buoyancy: 60,
+    persistence: 40,
+    palette: 'inferno'
 };
 
 let currentSettings = { ...defaults };
 
 const parameters = [
-    {
-        name: 'speed',
-        method: 'setSpeed',
-        fromInput: value => Number(value),
-        toInput: value => value,
-        format: value => `${value}`
-    },
-    {
-        name: 'density',
-        method: 'setDensity',
-        fromInput: value => Number(value) / 100,
-        toInput: value => Math.round(value * 100),
-        format: value => `${Math.round(value * 100)}%`
-    },
-    {
-        name: 'brush',
-        method: 'setBrush',
-        fromInput: value => Number(value),
-        toInput: value => value,
-        format: value => `${value} × ${value}`
-    }
+    { name: 'intensity', suffix: '%' },
+    { name: 'wind', suffix: '' },
+    { name: 'turbulence', suffix: '%' },
+    { name: 'size', suffix: '%' },
+    { name: 'lifespan', suffix: '%' },
+    { name: 'buoyancy', suffix: '%' },
+    { name: 'persistence', suffix: '%' }
 ];
 
 function getActivePreset() {
@@ -125,56 +99,40 @@ function markSceneModified() {
     updatePresetStatus();
 }
 
-const lifeSimulation = new p5(
-    createLifeSketch({
+const fireSimulation = new p5(
+    createFireSketch({
         width: 680,
         height: 380,
         onSceneChange: markSceneModified
     }),
-    'life-canvas'
+    'fire-canvas'
 );
 
 function updatePauseButton() {
     pauseButton.textContent =
-        lifeSimulation.isLooping()
+        fireSimulation.isLooping()
             ? 'Pause'
             : 'Resume';
-}
-
-function updateStats() {
-    const stats = lifeSimulation.getStats();
-
-    generationOutput.textContent =
-        stats.generation.toLocaleString();
-
-    populationOutput.textContent =
-        stats.population.toLocaleString();
-}
-
-function pauseSimulation() {
-    lifeSimulation.noLoop();
-
-    updatePauseButton();
 }
 
 function updateControlValues(settings) {
     for (const parameter of parameters) {
         const input = document.getElementById(
-            `life-${parameter.name}`
+            `fire-${parameter.name}`
         );
 
         const output = document.getElementById(
-            `life-${parameter.name}-value`
+            `fire-${parameter.name}-value`
         );
 
         const value = settings[parameter.name];
 
-        input.value = parameter.toInput(value);
+        input.value = value;
 
-        output.textContent = parameter.format(value);
+        output.textContent =
+            `${value}${parameter.suffix}`;
     }
 
-    rulesInput.value = settings.rules;
     paletteInput.value = settings.palette;
 }
 
@@ -193,22 +151,17 @@ function applyPreset(id) {
         ...preset.settings
     };
 
-    lifeSimulation.loadPreset(preset);
-
-    if (preset.scene.type === 'organism') {
-        organismInput.value = preset.scene.organism;
-    }
+    fireSimulation.loadPreset(preset);
 
     updateControlValues(currentSettings);
     updatePresetStatus();
     updatePauseButton();
-    updateStats();
 }
 
 async function loadPresets() {
     try {
         const response = await fetch(
-            '../js/presets/life-presets.json'
+            '../js/presets/fire-presets.json'
         );
 
         if (!response.ok) {
@@ -238,7 +191,7 @@ async function loadPresets() {
 
     } catch (error) {
         console.error(
-            'Unable to load Life presets:',
+            'Unable to load Fire presets:',
             error
         );
 
@@ -260,94 +213,74 @@ reloadButton.addEventListener('click', () => {
 
 for (const parameter of parameters) {
     const input = document.getElementById(
-        `life-${parameter.name}`
+        `fire-${parameter.name}`
     );
 
     const output = document.getElementById(
-        `life-${parameter.name}-value`
+        `fire-${parameter.name}-value`
     );
 
     input.addEventListener('input', () => {
-        const value =
-            parameter.fromInput(input.value);
+        const value = Number(input.value);
 
         currentSettings[parameter.name] = value;
 
-        lifeSimulation[parameter.method](value);
+        fireSimulation.setParameter(
+            parameter.name,
+            value
+        );
 
         output.textContent =
-            parameter.format(value);
+            `${value}${parameter.suffix}`;
 
         updatePresetStatus();
     });
 }
 
-rulesInput.addEventListener('change', () => {
-    currentSettings.rules = rulesInput.value;
-
-    lifeSimulation.setRules(rulesInput.value);
-
-    updatePresetStatus();
-});
-
 paletteInput.addEventListener('change', () => {
     currentSettings.palette = paletteInput.value;
 
-    lifeSimulation.setPalette(paletteInput.value);
+    fireSimulation.setPalette(paletteInput.value);
 
     updatePresetStatus();
 });
 
 pauseButton.addEventListener('click', () => {
-    if (lifeSimulation.isLooping()) {
-        lifeSimulation.noLoop();
+    if (fireSimulation.isLooping()) {
+        fireSimulation.noLoop();
     } else {
-        lifeSimulation.loop();
+        fireSimulation.loop();
     }
 
     updatePauseButton();
 });
 
 restartButton.addEventListener('click', () => {
-    lifeSimulation.restartSimulation();
+    fireSimulation.restartSimulation();
 
     sceneModified = false;
 
     updatePresetStatus();
     updatePauseButton();
-    updateStats();
-});
-
-stepButton.addEventListener('click', () => {
-    pauseSimulation();
-
-    lifeSimulation.nextGeneration();
-
-    updateStats();
 });
 
 clearButton.addEventListener('click', () => {
-    pauseSimulation();
+    fireSimulation.clearFire();
 
-    lifeSimulation.clearPopulation();
-
-    updateStats();
+    markSceneModified();
 });
 
-randomizeButton.addEventListener('click', () => {
-    lifeSimulation.randomizePopulation();
-
-    updateStats();
+createButton.addEventListener('click', () => {
+    fireSimulation.createFire();
 });
 
-insertButton.addEventListener('click', () => {
-    pauseSimulation();
+defaultsButton.addEventListener('click', () => {
+    fireSimulation.restoreDefaults();
 
-    lifeSimulation.insertOrganism(
-        organismInput.value
-    );
+    currentSettings = { ...defaults };
 
-    updateStats();
+    updateControlValues(currentSettings);
+    updatePresetStatus();
 });
 
 captureButton.addEventListener('click', () => {
@@ -355,8 +288,8 @@ captureButton.addEventListener('click', () => {
         .toISOString()
         .replace(/[:.]/g, '-');
 
-    lifeSimulation.saveCanvas(
-        `elementalcodex-life-${timestamp}`,
+    fireSimulation.saveCanvas(
+        `elementalcodex-fire-${timestamp}`,
         'png'
     );
 });
@@ -370,7 +303,5 @@ if (
 }
 
 updateControlValues(currentSettings);
-
-setInterval(updateStats, 150);
 
 loadPresets();

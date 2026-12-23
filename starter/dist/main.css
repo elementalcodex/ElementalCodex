@@ -298,6 +298,11 @@ html {
   text-align: center;
   margin-bottom: 2rem;
 }
+.latest-projects__actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+}
 .latest-projects__grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -457,6 +462,23 @@ html {
 }
 .element-page__stats strong {
   color: var(--element-color, #d4b56d);
+}
+.element-page__keyboard-cursor {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border: 2px solid white;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px black;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.element-page__canvas {
+  position: relative;
+}
+.element-page__canvas:focus-within {
+  outline: 3px solid #61bdb4;
+  outline-offset: 4px;
 }
 .element-page__canvas {
   display: flex;
@@ -667,12 +689,6 @@ html {
   align-items: center;
   min-height: 44px;
   color: #61bdb4;
-}
-
-.latest-projects__actions {
-  display: flex;
-  justify-content: center;
-  margin-top: 2rem;
 }
 
 .skip-link {

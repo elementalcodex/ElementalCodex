@@ -383,6 +383,13 @@ function createFireSketch(options = {}) {
         p.setup = () => {
             const canvas = p.createCanvas(width, height);
 
+            enableCanvasKeyboard(canvas.elt, width, height, 10, (x, y) => {
+                const source = addSource(x, y);
+                warmUpSource(source);
+                notifySceneChange();
+                if (!p.isLooping()) renderFire();
+            }, (dx, dy) => { gustX = dx; gustY = dy; });
+
             p.pixelDensity(1);
             p.frameRate(60);
 

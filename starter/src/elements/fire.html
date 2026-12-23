@@ -17,11 +17,13 @@
 
     <script src="../js/main.js" defer></script>
     <script src="../js/libraries/p5.min.js" defer></script>
+    <script src="../js/sketches/keyboard-canvas.js" defer></script>
     <script src="../js/sketches/fire.js" defer></script>
     <script src="../js/sketches/fire-demo.js" defer></script>
 </head>
 
 <body id="body">
+    <a class="skip-link" href="#main">Skip to main content</a>
 
     <header class="header">
 
@@ -64,7 +66,7 @@
 
     </header>
 
-    <main id="main">
+    <main id="main" tabindex="-1">
 
         <article class="element-page element-page--fire">
 
@@ -117,6 +119,9 @@
 
                         </div>
 
+                        <p id="keyboard-instructions" class="element-page__instructions">
+                            Keyboard: Tab to the canvas, use arrow keys to move the cursor, and press Space to create a flame. Tab to leave the canvas.
+                        </p>
                         <p class="element-page__instructions">
                             Click anywhere to create a flame.
                             Sweep the pointer across the canvas
@@ -340,6 +345,12 @@
                                 Create Fire
                             </button>
 
+                            <button id="fire-defaults"
+                                    class="button button--element"
+                                    type="button">
+                                Restore Default Settings
+                            </button>
+
                         </div>
 
                     </details>
@@ -417,7 +428,7 @@
 
     </main>
 
-    <footer class="footer"></footer>
+    <footer class="footer"><div class="footer__container container"><p>&copy; 2026 Marcelo Antunes | ElementalCodex</p><a href="#body">Back to top &uarr;</a></div></footer>
 
 </body>
 
