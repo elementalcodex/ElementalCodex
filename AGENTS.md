@@ -35,3 +35,13 @@
 - Never introduce unapproved mythology or architectural decisions.
 - Distinguish verified facts from assumptions.
 - Do not claim successful testing unless tests were actually performed.
+
+# Narrative confidentiality
+
+- ElementalCodex-Lore is a separate private authoring repository.
+- Never copy unrevealed mythology or private creative material into this public repository without explicit approval.
+- Only explicitly approved narrative content may appear in public source code, configuration files, documentation, assets or deployment artifacts.
+- Access to private authoring material does not constitute authorization to publish it.
+- Review changes for unintended narrative disclosures before committing or deploying.
+- Verify the repository root and destination remote before performing Git operations.
+- Never include private authoring directories in production deployment.
